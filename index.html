@@ -15517,6 +15517,616 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
 }
 
 
+  /* ==========================================================================
+     STORY MODE V3 — PREMIUM LAYER
+     - bigger, clearer gift boxes + a proper surprise card for every gift
+     - cinematic autoplay, saved progress, visited chapters, chapter watermark
+     ========================================================================== */
+
+  /* ---------- 1. topbar: chapter chip + cinematic autoplay ---------- */
+  .story-topbar {
+    align-items: center;
+    gap: 8px
+  }
+
+  .story-topbar .story-chip {
+    min-width: 0
+  }
+
+  .story-chip__name {
+    min-width: 0;
+    flex: 0 1 auto
+  }
+
+  .story-auto {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, .82);
+    border: 1px solid rgba(245, 143, 181, .34);
+    color: var(--deep-dark);
+    box-shadow: 0 12px 26px -16px rgba(160, 64, 104, .6), inset 0 1px 0 rgba(255, 255, 255, .85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease
+  }
+
+  .story-auto:hover {
+    background: rgba(255, 255, 255, .96);
+    transform: translateY(-1px)
+  }
+
+  .story-auto:active {
+    transform: scale(.94)
+  }
+
+  .story-auto:focus-visible {
+    outline-offset: 3px
+  }
+
+  .story-auto svg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 13px;
+    height: 13px;
+    fill: currentColor
+  }
+
+  .story-auto .story-auto__ring {
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    fill: none;
+    transform: rotate(-90deg)
+  }
+
+  .story-auto__ring .story-auto__bar {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 97.4;
+    stroke-dashoffset: 97.4;
+    opacity: 0
+  }
+
+  .story-auto .story-auto__pause {
+    display: none
+  }
+
+  .story-auto.is-on {
+    color: #fff;
+    background: linear-gradient(140deg, #F58FB5, #C85C88);
+    border-color: rgba(255, 255, 255, .55)
+  }
+
+  .story-auto.is-on .story-auto__play {
+    display: none
+  }
+
+  .story-auto.is-on .story-auto__pause {
+    display: block
+  }
+
+  .story-auto.is-on .story-auto__bar {
+    opacity: 1
+  }
+
+  .story-auto.is-run .story-auto__bar {
+    animation: st3Ring var(--auto-ms, 9000ms) linear forwards
+  }
+
+  /* ---------- 2. chapter watermark behind each slide ---------- */
+  html.story .story-scene > .container {
+    position: relative;
+    z-index: 1
+  }
+
+  html.story .story-scene > .story-mark {
+    position: absolute;
+    top: calc(var(--story-top) + 2px);
+    right: 8px;
+    z-index: 0;
+    font-family: var(--f-serif);
+    font-size: clamp(5.2rem, 21vw, 12rem);
+    font-weight: 800;
+    font-style: italic;
+    line-height: .8;
+    letter-spacing: -.05em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(200, 92, 136, .15);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -6px), 0);
+    transition: transform .8s ease-out
+  }
+
+  @media (min-width: 1000px) {
+    html.story .story-scene > .story-mark {
+      top: calc(var(--story-top) + 6px);
+      right: clamp(18px, 5vw, 86px)
+    }
+  }
+
+  /* ---------- 3. gifts: bigger wrapped boxes ---------- */
+  @media (max-width: 999px) {
+    html.story #gifts .gifts-grid {
+      gap: 8px
+    }
+
+    html.story #gifts .gift-stage {
+      height: clamp(198px, 52vw, 214px)
+    }
+
+    html.story #gifts .gift-art {
+      zoom: .8
+    }
+
+    html.story #gifts .gift-open__label {
+      font-size: .6rem;
+      padding: .14rem .46rem
+    }
+
+    html.story #gifts .gift-title {
+      font-size: .78rem
+    }
+
+    html.story #gifts .gift-card {
+      padding: 5px 5px 7px
+    }
+
+    html.story .story-auto {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: rgba(255, 255, 255, .94)
+    }
+  }
+
+  @media (max-width: 389px) {
+    html.story #gifts .gift-stage {
+      height: 202px
+    }
+  }
+
+  @media (min-width: 1000px) {
+    html.story #gifts .gift-art {
+      zoom: .92
+    }
+  }
+
+  /* a tap hint + soft glow on closed boxes, an opened lid on opened boxes */
+  html.story #gifts .gift-card {
+    transition: box-shadow .35s ease, transform .35s var(--story-ease)
+  }
+
+  html.story #gifts .gift-card.is-open {
+    box-shadow: 0 22px 38px -24px rgba(160, 64, 104, .7), inset 0 1px 0 #fff
+  }
+
+  html.story #gifts .gift-card.is-open .gift-open {
+    pointer-events: auto
+  }
+
+  html.story #gifts .gift-card.is-open .gift-reveal {
+    display: none !important;
+    visibility: hidden !important;
+    animation: none !important
+  }
+
+  html.story #gifts .gift-card.is-open .gift-open__label {
+    opacity: 1;
+    transform: none;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: .02em
+  }
+
+  html.story #gifts .gift-card.is-open .gift-stage {
+    background: linear-gradient(170deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .5));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85), 0 0 0 2px color-mix(in srgb, var(--accent) 16%, transparent)
+  }
+
+  html.story #gifts .gift-card.is-open .gift-art,
+  html.story #gifts .gift-card.is-open .gift-art__lid,
+  html.story #gifts .gift-card.is-open .gift-art__body,
+  html.story #gifts .gift-card.is-open .gift-art__shadow {
+    animation: none
+  }
+
+  /* ---------- 4. gift surprise card (opens over the gifts slide) ---------- */
+  html.story #gifts .gift-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: calc(var(--story-top) + 10px) 14px calc(var(--story-bottom) + 8px);
+    pointer-events: auto;
+    overscroll-behavior: contain
+  }
+
+  html.story #gifts .gift-modal[hidden] {
+    display: none !important
+  }
+
+  html.story #gifts .gift-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 251, 253, .76), rgba(255, 232, 242, .86));
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    animation: st3FadeIn .32s ease both
+  }
+
+  html.story #gifts .gift-modal__card {
+    --accent: #B54976;
+    --card2: #FFE3EF;
+    --lid2: #FFB7D2;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, 400px);
+    max-height: 100%;
+    overflow: auto;
+    text-align: center;
+    gap: .28rem;
+    padding: clamp(16px, 4.6vw, 24px) clamp(14px, 5vw, 28px) clamp(12px, 3.4vw, 18px);
+    border-radius: 26px;
+    background: linear-gradient(165deg, #FFFEFC 0%, #FFFAFC 38%, var(--card2) 100%);
+    border: 1.5px dashed color-mix(in srgb, var(--accent) 42%, transparent);
+    box-shadow: 0 34px 70px -34px rgba(120, 40, 80, .7), 0 0 0 6px rgba(255, 255, 255, .55), inset 0 1px 0 #fff;
+    animation: st3CardIn .6s cubic-bezier(.2, .9, .28, 1.2) both
+  }
+
+  html.story #gifts .gift-modal__card[data-gift="1"] {
+    --accent: #7C54B5;
+    --card2: #EBDEFF;
+    --lid2: #D9C2FB
+  }
+
+  html.story #gifts .gift-modal__card[data-gift="2"] {
+    --accent: #B95063;
+    --card2: #FFE4E3;
+    --lid2: #FFC0C6
+  }
+
+  html.story #gifts .gift-modal__tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 94px;
+    height: 24px;
+    transform: translateX(-50%) rotate(-2.5deg);
+    background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .5) 0 5px, transparent 5px 10px), var(--lid2);
+    clip-path: polygon(3% 0, 97% 0, 100% 20%, 96% 36%, 100% 52%, 96% 68%, 100% 84%, 97% 100%, 3% 100%, 0 84%, 4% 68%, 0 52%, 4% 36%, 0 20%);
+    opacity: .95
+  }
+
+  html.story #gifts .gift-modal__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, .84);
+    border: 1px solid rgba(255, 255, 255, .95);
+    color: var(--deep-dark);
+    font-family: var(--f-body);
+    font-size: 1.08rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 8px 16px -10px rgba(160, 64, 104, .6);
+    touch-action: manipulation
+  }
+
+  html.story #gifts .gift-modal__close:hover {
+    background: #fff
+  }
+
+  html.story #gifts .gift-modal__art {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    margin-top: 2px
+  }
+
+  html.story #gifts .gift-modal__art .gift-surprise {
+    display: grid;
+    width: 108px;
+    height: 104px;
+    margin: 0
+  }
+
+  html.story #gifts .gift-modal__art .gift-art-svg--bouquet {
+    height: 100px
+  }
+
+  html.story #gifts .gift-modal__art .gift-art-svg--cupcake {
+    height: 92px
+  }
+
+  html.story #gifts .gift-modal__art .teddy {
+    font-size: 6.4px
+  }
+
+  html.story #gifts .gift-modal__from {
+    margin: .12rem 0 0;
+    font-family: var(--f-body);
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: .8
+  }
+
+  html.story #gifts .gift-modal__label {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .16rem .68rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .88);
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    font-family: var(--f-hand);
+    font-weight: 600;
+    font-size: .88rem;
+    line-height: 1.2;
+    color: var(--accent)
+  }
+
+  html.story #gifts .gift-modal__label[hidden] {
+    display: none
+  }
+
+  html.story #gifts .gift-modal__title {
+    margin: .04rem 0 0;
+    font-family: var(--f-hand);
+    font-weight: 700;
+    font-size: clamp(1.36rem, 5vw, 1.7rem);
+    line-height: 1.08;
+    color: var(--accent)
+  }
+
+  html.story #gifts .gift-modal__text {
+    margin: .26rem 0 0;
+    font-family: var(--f-body);
+    font-weight: 600;
+    font-size: clamp(.94rem, 3.7vw, 1.04rem);
+    line-height: 1.6;
+    color: var(--ink);
+    text-wrap: pretty
+  }
+
+  html.story #gifts .gift-modal__sign {
+    margin: .34rem 0 0;
+    font-family: var(--f-hand);
+    font-weight: 600;
+    font-size: 1.04rem;
+    line-height: 1.1;
+    color: var(--ink-soft)
+  }
+
+  html.story #gifts .gift-modal__heart {
+    width: 15px;
+    height: 15px;
+    margin-top: .08rem;
+    color: var(--accent);
+    fill: currentColor;
+    animation: heartBeat 2.4s ease-in-out infinite
+  }
+
+  @media (max-width: 999px) {
+    html.story #gifts .gift-modal__backdrop {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 251, 253, .9), rgba(255, 232, 242, .95))
+    }
+  }
+
+  @media (min-width: 1000px) {
+    html.story #gifts .gift-modal__art .gift-surprise {
+      width: 126px;
+      height: 120px
+    }
+
+    html.story #gifts .gift-modal__art .gift-art-svg--bouquet {
+      height: 116px
+    }
+
+    html.story #gifts .gift-modal__art .gift-art-svg--cupcake {
+      height: 106px
+    }
+
+    html.story #gifts .gift-modal__art .teddy {
+      font-size: 7.4px
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.story #gifts .gift-card.is-open .gift-art {
+      animation: giftWobble .55s ease-in-out both
+    }
+
+    html.story #gifts .gift-card.is-open .gift-art__lid {
+      animation: st3LidOpen .8s cubic-bezier(.2, .8, .3, 1.25) both
+    }
+
+    html.story #gifts .gift-card:not(.is-open) .gift-open__label span {
+      display: inline-block;
+      animation: st3TapArrow 1.8s ease-in-out infinite
+    }
+
+    @media (max-width: 999px) {
+      html.story #gifts .gift-card:not(.is-open) .gift-art {
+        animation: giftBob 3.9s ease-in-out infinite alternate
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-auto {
+      display: none !important
+    }
+
+    html.story #gifts .gift-card.is-open .gift-art__lid {
+      transform: translate(6px, -12px) rotate(8deg)
+    }
+
+    html.story #gifts .gift-modal__card,
+    html.story #gifts .gift-modal__backdrop,
+    html.story #gifts .gift-modal * {
+      animation: none !important
+    }
+  }
+
+  /* ---------- 5. gate: continue where you left off ---------- */
+  .gate-continue {
+    display: inline-flex;
+    align-items: center;
+    gap: .42rem;
+    margin-top: .72rem;
+    padding: .42rem .92rem .42rem .78rem;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 92, 136, .3);
+    background: rgba(255, 255, 255, .78);
+    color: var(--deep-dark);
+    font-family: var(--f-body);
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 0 10px 22px -16px rgba(160, 64, 104, .6), inset 0 1px 0 rgba(255, 255, 255, .9);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .2s ease, background .2s ease
+  }
+
+  .gate-continue b {
+    font-weight: 800;
+    color: var(--deep-dark)
+  }
+
+  .gate-continue:hover {
+    background: #fff;
+    transform: translateY(-1px)
+  }
+
+  .gate-continue:active {
+    transform: scale(.97)
+  }
+
+  .gate-continue__ico {
+    width: 14px;
+    height: 14px;
+    color: var(--deep);
+    flex: none
+  }
+
+  .gate-continue__no {
+    padding: .1rem .4rem;
+    border-radius: 999px;
+    background: rgba(245, 143, 181, .18);
+    font-size: .66rem;
+    letter-spacing: .03em;
+    white-space: nowrap
+  }
+
+  @media (max-width: 640px) {
+    .gate-continue {
+      margin-top: .55rem;
+      font-size: .76rem
+    }
+  }
+
+  /* ---------- 6. chapter sheet: visited marks ---------- */
+  .story-jump.is-visited .story-jump__no {
+    background: linear-gradient(135deg, #FFE3EF, #F9C7DB);
+    box-shadow: 0 0 0 1px rgba(200, 92, 136, .22)
+  }
+
+  .story-jump.is-visited:not([aria-current="true"]) .story-jump__ico {
+    opacity: .3
+  }
+
+  /* ---------- 7. keyframes ---------- */
+  @keyframes st3Ring {
+    from {
+      stroke-dashoffset: 97.4
+    }
+
+    to {
+      stroke-dashoffset: 0
+    }
+  }
+
+  @keyframes st3FadeIn {
+    from {
+      opacity: 0
+    }
+
+    to {
+      opacity: 1
+    }
+  }
+
+  @keyframes st3CardIn {
+    0% {
+      opacity: 0;
+      transform: translateY(22px) scale(.9) rotate(-1.5deg)
+    }
+
+    100% {
+      opacity: 1;
+      transform: none
+    }
+  }
+
+  @keyframes st3LidOpen {
+    0% {
+      transform: translate(0, 0) rotate(0)
+    }
+
+    55% {
+      transform: translate(-4px, -24px) rotate(-10deg)
+    }
+
+    100% {
+      transform: translate(6px, -12px) rotate(8deg)
+    }
+  }
+
+  @keyframes st3TapArrow {
+
+    0%,
+    100% {
+      transform: translate(0, 0)
+    }
+
+    50% {
+      transform: translate(2px, -2px)
+    }
+  }
+
+
   </style>
 </head>
 
@@ -17637,7 +18247,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
          OPTIONAL SOFT SOUND EFFECTS (synthesised, no audio files needed)
       --------------------------------------------------------------- */
       let audioCtx = null;
-      function chime(notes) {
+      function chime(notes, soft) {
         if (!birthdayConfig.soundEffects || REDUCED) return;
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
@@ -17651,13 +18261,15 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
             const at = t0 + i * 0.085;
             osc.type = "sine";
             osc.frequency.value = freq;
+            const peak = soft ? 0.018 : 0.05;
+            const hold = soft ? 0.42 : 0.8;
             gain.gain.setValueAtTime(0.0001, at);
-            gain.gain.exponentialRampToValueAtTime(0.05, at + 0.025);
-            gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.8);
+            gain.gain.exponentialRampToValueAtTime(peak, at + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, at + hold);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.start(at);
-            osc.stop(at + 0.84);
+            osc.stop(at + hold + 0.04);
           });
         } catch (e) { /* sound is optional */ }
       }
@@ -18053,37 +18665,133 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
       --------------------------------------------------------------- */
       function openGiftCard(btn) {
         const card = btn.closest(".gift-card");
-        if (!card || card.classList.contains("is-open")) return;
+        if (!card) return;
         const index = Number(card.dataset.gift) || 0;
         const reveal = $(".gift-reveal", card);
+        const first = !card.classList.contains("is-open");
 
-        btn.disabled = true;
-        btn.setAttribute("aria-expanded", "true");
-        btn.setAttribute("aria-hidden", "true");
-        btn.tabIndex = -1;
-        if (reveal) reveal.setAttribute("aria-hidden", "false");
-        card.classList.add("is-open");
+        if (first) {
+          btn.setAttribute("aria-expanded", "true");
+          if (reveal) reveal.setAttribute("aria-hidden", "false");
+          card.classList.add("is-open");
+          const label = $(".gift-open__label", card);
+          if (label) {
+            if (!label.dataset.st3) label.dataset.st3 = label.innerHTML;
+            label.textContent = "Opened \u2665";
+          }
 
-        chime(index === 0 ? [659.25, 880] : index === 1 ? [698.46, 932.33] : [783.99, 1046.5]);
+          chime(index === 0 ? [659.25, 880] : index === 1 ? [698.46, 932.33] : [783.99, 1046.5]);
 
-        const r = card.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + Math.min(r.height * 0.42, 190);
-        fx.burst(cx, cy, {
-          count: 34, angle: -90, spread: 158, powerMin: 190, powerMax: 430,
-          gravity: 600, drag: 1.9, shapes: ["rect", "circle", "heart", "ribbon"],
-          ttlMin: 1.8, ttlMax: 3.1, jitter: 16
-        });
-        setTimeout(function () {
-          fx.burst(cx, cy + 12, {
-            count: 9, angle: -90, spread: 150, powerMin: 140, powerMax: 290,
-            gravity: 300, drag: 2.1, shapes: ["heart"], ttlMin: 1.2, ttlMax: 2.2, jitter: 14, hearts: true
+          const r = card.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + Math.min(r.height * 0.42, 190);
+          fx.burst(cx, cy, {
+            count: 34, angle: -90, spread: 158, powerMin: 190, powerMax: 430,
+            gravity: 600, drag: 1.9, shapes: ["rect", "circle", "heart", "ribbon"],
+            ttlMin: 1.8, ttlMax: 3.1, jitter: 16
           });
-        }, 130);
+          setTimeout(function () {
+            fx.burst(cx, cy + 12, {
+              count: 9, angle: -90, spread: 150, powerMin: 140, powerMax: 290,
+              gravity: 300, drag: 2.1, shapes: ["heart"], ttlMin: 1.2, ttlMax: 2.2, jitter: 14, hearts: true
+            });
+          }, 130);
+        }
 
-        setTimeout(function () {
-          if (reveal) reveal.focus({ preventScroll: true });
+        /* in story mode the surprise opens as a proper card over the slide,
+           so the wrapped boxes stay visible and the message is easy to read */
+        if (storyOpenGiftReveal(card, index)) return;
+
+        if (reveal) setTimeout(function () {
+          reveal.focus({ preventScroll: true });
         }, REDUCED ? 40 : 1080);
+      }
+
+      /* ---------------------------------------------------------------
+         PREMIUM GIFT SURPRISE CARD (story mode)
+      --------------------------------------------------------------- */
+      function storyInitGiftModal() {
+        const gifts = document.getElementById("gifts");
+        if (!gifts || document.getElementById("giftModal")) return;
+        gifts.insertAdjacentHTML("beforeend",
+          '<div class="gift-modal" id="giftModal" hidden data-no-swipe>' +
+          '<div class="gift-modal__backdrop" data-gift-close></div>' +
+          '<div class="gift-modal__card" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle" data-gift="0">' +
+          '<span class="gift-modal__tape" aria-hidden="true"></span>' +
+          '<button class="gift-modal__close" id="giftModalClose" type="button" aria-label="Close this surprise">\u00d7</button>' +
+          '<div class="gift-modal__art" id="giftModalArt" aria-hidden="true"></div>' +
+          '<p class="gift-modal__from" id="giftModalFrom">Gift 01 of 03</p>' +
+          '<p class="gift-modal__label" id="giftModalLabel"></p>' +
+          '<h2 class="gift-modal__title" id="giftModalTitle"></h2>' +
+          '<p class="gift-modal__text" id="giftModalText"></p>' +
+          '<p class="gift-modal__sign">\u2014 with love</p>' +
+          '<svg class="gift-modal__heart" viewBox="0 0 32 30" aria-hidden="true"><use href="#i-heart"></use></svg>' +
+          '</div>' +
+          '</div>');
+        const modal = document.getElementById("giftModal");
+        storyUI.giftModal = modal;
+        if (!modal) return;
+        modal.addEventListener("click", function (e) {
+          if (e.target.closest && (e.target.closest("#giftModalClose") || e.target.closest("[data-gift-close]"))) {
+            e.preventDefault();
+            storyCloseGiftReveal(true);
+          }
+        });
+      }
+
+      function storyOpenGiftReveal(card, index) {
+        const modal = storyUI.giftModal;
+        if (!modal) return false;
+        const reveal = $(".gift-reveal", card);
+        if (!reveal) return false;
+        const cardBox = $(".gift-modal__card", modal);
+        const art = $("#giftModalArt", modal);
+        const src = $(".gift-surprise", reveal);
+        if (art) art.innerHTML = src ? src.outerHTML : "";
+        const from = $("#giftModalFrom", modal);
+        if (from) from.textContent = "Gift " + pad2(index + 1) + " of 03";
+        const labelSrc = $(".gift-surprise__label", reveal);
+        const labelTxt = labelSrc ? labelSrc.textContent.trim() : "";
+        const label = $("#giftModalLabel", modal);
+        if (label) { label.textContent = labelTxt; label.hidden = !labelTxt; }
+        const eyebrow = reveal.querySelector(".gift-reveal__eyebrow");
+        const text = reveal.querySelector(".gift-reveal__text");
+        const titleEl = $("#giftModalTitle", modal);
+        const textEl = $("#giftModalText", modal);
+        if (titleEl) titleEl.textContent = eyebrow ? eyebrow.textContent.trim() : "";
+        if (textEl) textEl.textContent = text ? text.textContent.trim() : "";
+        if (cardBox) cardBox.dataset.gift = String(index);
+        modal.hidden = false;
+        modal.classList.remove("is-open");
+        void modal.offsetWidth;
+        modal.classList.add("is-open");
+        const scene = card.closest(".story-scene");
+        const container = scene ? scene.querySelector(".container") : null;
+        if (container) container.setAttribute("inert", "");
+        hideStoryTip();
+        storyStopAuto();
+        const closeBtn = $("#giftModalClose", modal);
+        if (closeBtn) setTimeout(function () {
+          try { closeBtn.focus({ preventScroll: true }); } catch (err) { closeBtn.focus(); }
+        }, REDUCED ? 0 : 240);
+        return true;
+      }
+
+      function storyCloseGiftReveal(restoreFocus) {
+        const modal = storyUI.giftModal;
+        if (!modal || modal.hidden) return;
+        const cardBox = $(".gift-modal__card", modal);
+        const g = cardBox ? Number(cardBox.dataset.gift) || 0 : 0;
+        modal.hidden = true;
+        modal.classList.remove("is-open");
+        const gifts = document.getElementById("gifts");
+        const container = gifts ? gifts.querySelector(".container") : null;
+        if (container) container.removeAttribute("inert");
+        if (restoreFocus === false) return;
+        const btn = gifts ? gifts.querySelector('.gift-card[data-gift="' + g + '"] .gift-open') : null;
+        if (btn) {
+          try { btn.focus({ preventScroll: true }); } catch (err) { }
+        }
       }
 
       /* ---------------------------------------------------------------
@@ -19168,6 +19876,25 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
       let storyTipTimer = 0;
       let storyMoved = false;
       const storyUI = {};
+      const STORY_STORE = "ayeshaBirthdayStoryV1";
+      const STORY_AUTO_MS = 9000;
+      let storyAutoOn = false;
+      let storyAutoTimer = 0;
+      let storyAutoStep = false;
+      let storyVisited = {};
+      let storySaved = 0;
+      try {
+        const savedRaw = localStorage.getItem(STORY_STORE);
+        if (savedRaw) {
+          const savedData = JSON.parse(savedRaw);
+          if (savedData && typeof savedData.scene === "number" && isFinite(savedData.scene)) {
+            storySaved = Math.max(0, Math.min(STORY.length - 1, Math.round(savedData.scene)));
+          }
+          if (savedData && Array.isArray(savedData.visited)) {
+            savedData.visited.forEach(function (id) { if (typeof id === "string") storyVisited[id] = 1; });
+          }
+        }
+      } catch (err) { }
 
       function storyIndexById(id) {
         const clean = String(id || "").replace(/^#/, "").replace(/^\/+/, "");
@@ -19199,6 +19926,11 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           aura.setAttribute("aria-hidden", "true");
           aura.innerHTML = "<i></i><i></i><i></i>";
           el.insertBefore(aura, el.firstChild);
+          const mark = document.createElement("span");
+          mark.className = "story-mark";
+          mark.setAttribute("aria-hidden", "true");
+          mark.textContent = /^[0-9]+$/.test(cfg.no) ? cfg.no : "♥";
+          el.appendChild(mark);
           $$(".section-title", el).forEach(storySplitTitle);
           const cards = el.querySelectorAll(".scrap-card, .scrap-ps, .reason-card, .gift-card, .pop-balloon, .wish-note");
           cards.forEach(function (card, k) { card.style.setProperty("--si", String(k)); });
@@ -19218,6 +19950,11 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           '<span class="story-chip__name" id="storyChipName">The Welcome</span>' +
           '<span class="story-chip__count" id="storyChipCount">1 / ' + STORY.length + '</span>' +
           '<svg class="story-chip__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+          '</button>' +
+          '<button class="story-auto" id="storyAuto" type="button" aria-pressed="false" aria-label="Play all chapters automatically" title="Play all chapters (cinematic)">' +
+          '<svg class="story-auto__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="story-auto__bar" cx="18" cy="18" r="15.5"/></svg>' +
+          '<svg class="story-auto__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>' +
+          '<svg class="story-auto__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3.4v14H7.5zM13.1 5h3.4v14h-3.4z"/></svg>' +
           '</button>' +
           '</div>' +
           '<button class="story-more" id="storyMore" type="button" aria-label="Scroll for more in this scene">' +
@@ -19292,6 +20029,9 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         storyUI.sheet = $("#storySheet");
         storyUI.sheetClose = $("#storySheetClose");
         storyUI.sheetList = $("#storySheetList");
+        storyUI.auto = $("#storyAuto");
+        storyInitGiftModal();
+        storyInitContinue();
 
         /* ---- dots ---- */
         STORY.forEach(function (cfg, i) {
@@ -19336,6 +20076,9 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         storyUI.chip.addEventListener("click", function () {
           if (storySheetOpen) closeStorySheet(); else openStorySheet();
         });
+        if (storyUI.auto) {
+          storyUI.auto.addEventListener("click", function () { storySetAuto(!storyAutoOn); });
+        }
         storyUI.sheetClose.addEventListener("click", closeStorySheet);
         storyUI.sheet.addEventListener("click", function (e) {
           if (e.target.closest && e.target.closest("[data-story-close]")) { closeStorySheet(); return; }
@@ -19381,6 +20124,16 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
               }
             }
             return;
+          }
+          if (storyUI.giftModal && !storyUI.giftModal.hidden) {
+            if (key === "Escape") { e.preventDefault(); storyCloseGiftReveal(true); return; }
+            if (key === "Tab") {
+              e.preventDefault();
+              const closeBtn = $("#giftModalClose");
+              if (closeBtn) closeBtn.focus();
+              return;
+            }
+            storyCloseGiftReveal(false);
           }
           const tag = (e.target && e.target.tagName ? e.target.tagName : "").toLowerCase();
           if (tag === "input" || tag === "textarea" || tag === "select") return;
@@ -19527,7 +20280,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         main.addEventListener("click", function (e) {
           if (!storyReady || REDUCED || storySheetOpen) return;
           const t = e.target;
-          if (t && t.closest && t.closest("button, a, canvas, input, textarea, select, [role='button'], .scrap-paper, .reason-card, .gift-card, .pop-balloon, .wish-note, .letter-paper")) return;
+          if (t && t.closest && t.closest("button, a, canvas, input, textarea, select, [role='button'], .scrap-paper, .reason-card, .gift-card, .gift-modal__card, .gift-modal__backdrop, .pop-balloon, .wish-note, .letter-paper")) return;
           fx.burst(e.clientX, e.clientY, {
             count: 5, angle: -90, spread: 120, powerMin: 60, powerMax: 170,
             gravity: 140, drag: 2.4, shapes: ["heart", "circle"], ttlMin: .7, ttlMax: 1.3, jitter: 6, hearts: true
@@ -19544,6 +20297,12 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         window.addEventListener("resize", function () {
           if (storyIndex !== undefined) updateStoryScrollHint();
         }, { passive: true });
+
+        document.addEventListener("visibilitychange", function () {
+          if (!storyAutoOn) return;
+          if (document.hidden) { clearTimeout(storyAutoTimer); storyAutoTimer = 0; }
+          else storyRunAuto();
+        });
 
         /* ---- first scene ---- */
         const hashIdx = storyIndexById(location.hash);
@@ -19581,6 +20340,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
       }
 
       function showSceneImmediate(index) {
+        storyCloseGiftReveal(false);
         index = Math.max(0, Math.min(storyScenes.length - 1, index));
         storyIndex = index;
         storyDesired = index;
@@ -19604,6 +20364,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
 
       function stepStory() {
         if (storyDesired === storyIndex || !storyScenes.length) return;
+        storyCloseGiftReveal(false);
         const fromIndex = storyIndex;
         const toIndex = storyDesired;
         const back = toIndex < fromIndex;
@@ -19638,6 +20399,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         prepareScene(to);
         replayContent(to);
         storySceneFx(toIndex, token);
+        storyBlip(back);
         updateStoryUI();
         updateStoryScrollHint();
 
@@ -19649,6 +20411,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           storyAnimating = false;
           updateStoryScrollHint();
           scheduleSceneExtras(toIndex);
+          if (storyAutoOn) storyRunAuto();
           if (storyDesired !== storyIndex) stepStory();
         };
         storyTimer = setTimeout(finish, ms);
@@ -19659,6 +20422,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         index = Math.max(0, Math.min(storyScenes.length - 1, index));
         const prevDesired = storyDesired;
         storyDesired = index;
+        if (!storyAutoStep) storyStopAuto();
         if (index !== storyIndex) { storyMoved = true; hideStoryTip(); }
         if (pushHistory && index !== storyIndex && index !== prevDesired) {
           try { history.pushState({ scene: index }, "", "#" + STORY[index].id); } catch (err) { }
@@ -19707,9 +20471,15 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
             b.tabIndex = k === i ? 0 : -1;
           });
         }
+        if (body.classList.contains("is-revealed")) {
+          storyVisited[cfg.id] = 1;
+          storySaved = i;
+          storyPersist();
+        }
         if (storyUI.sheetList) {
           $$(".story-jump", storyUI.sheetList).forEach(function (b, k) {
             if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+            b.classList.toggle("is-visited", !!storyVisited[STORY[k].id]);
           });
         }
         body.setAttribute("data-story-scene", cfg.id);
@@ -19724,8 +20494,109 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         more.classList.toggle("is-visible", can && !atEnd && body.classList.contains("is-revealed") && !REDUCED);
       }
 
+      /* remember the journey so the gate can offer "Continue from ..." */
+      function storyPersist() {
+        try {
+          localStorage.setItem(STORY_STORE, JSON.stringify({ scene: storySaved, visited: Object.keys(storyVisited) }));
+        } catch (err) { }
+      }
+
+      function storyInitContinue() {
+        const gate = document.getElementById("gate");
+        const note = gate ? gate.querySelector(".gate-note") : null;
+        if (!gate || !note || storySaved <= 0) return;
+        const hashIdx = storyIndexById(location.hash);
+        if (hashIdx === storySaved) return;
+        const cfg = STORY[storySaved];
+        if (!cfg || document.getElementById("gateContinue")) return;
+        note.insertAdjacentHTML("beforebegin",
+          '<button class="gate-continue" id="gateContinue" type="button">' +
+          '<svg class="gate-continue__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<span>Continue from <b>' + cfg.label + '</b></span>' +
+          '<span class="gate-continue__no">' + (storySaved + 1) + ' / ' + STORY.length + '</span>' +
+          '</button>');
+        const btn = document.getElementById("gateContinue");
+        if (!btn) return;
+        const target = storySaved;
+        btn.addEventListener("click", function () {
+          if (gateOpening) return;
+          showSceneImmediate(target);
+          try { history.replaceState({ scene: target }, "", "#" + STORY[target].id); } catch (err) { }
+          openSurprise();
+        });
+      }
+
+      /* cinematic autoplay: one soft chime on each slide change */
+      function storyBlip(back) {
+        if (REDUCED) return;
+        chime(back ? [739.99] : [880, 1108.73], true);
+      }
+
+      function storyStopAuto() {
+        if (!storyAutoOn) return;
+        storyAutoOn = false;
+        clearTimeout(storyAutoTimer);
+        storyAutoTimer = 0;
+        const b = storyUI.auto;
+        if (b) {
+          b.classList.remove("is-on", "is-run");
+          b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", "Play all chapters automatically");
+          b.title = "Play all chapters (cinematic)";
+        }
+      }
+
+      function storyRunAuto() {
+        clearTimeout(storyAutoTimer);
+        storyAutoTimer = 0;
+        if (!storyAutoOn || !storyReady) return;
+        if (storyDesired >= STORY.length - 1) {
+          storyStopAuto();
+          showToast("That was the finale ♥");
+          return;
+        }
+        const b = storyUI.auto;
+        if (b) {
+          b.style.setProperty("--auto-ms", STORY_AUTO_MS + "ms");
+          b.classList.remove("is-run");
+          void b.offsetWidth;
+          b.classList.add("is-run");
+        }
+        storyAutoTimer = setTimeout(function () {
+          if (!storyAutoOn) return;
+          if (storySheetOpen || (storyUI.giftModal && !storyUI.giftModal.hidden)) return;
+          storyAutoStep = true;
+          requestScene(storyDesired + 1, true, false);
+          storyAutoStep = false;
+        }, STORY_AUTO_MS);
+      }
+
+      function storySetAuto(on) {
+        if (REDUCED) return;
+        on = !!on;
+        const b = storyUI.auto;
+        if (b) {
+          b.classList.toggle("is-on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.setAttribute("aria-label", on ? "Pause auto play" : "Play all chapters automatically");
+          b.title = on ? "Pause auto play" : "Play all chapters (cinematic)";
+          if (!on) b.classList.remove("is-run");
+        }
+        if (on === storyAutoOn) return;
+        storyAutoOn = on;
+        clearTimeout(storyAutoTimer);
+        storyAutoTimer = 0;
+        if (on) {
+          hideStoryTip();
+          storyRunAuto();
+        }
+      }
+
       function openStorySheet() {
         if (!storyUI.sheet || storySheetOpen) return;
+        storyStopAuto();
+        storyCloseGiftReveal(false);
+        storySheetOpen = true;
         storySheetOpen = true;
         storyPrevFocus = document.activeElement;
         storyUI.sheet.hidden = false;
