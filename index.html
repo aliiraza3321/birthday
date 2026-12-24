@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFD6E7">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b0613">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="A little birthday surprise, made with lots of love.">
   <title>Happy Birthday! 💗</title>
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFD6E7'/%3E%3Cpath d='M32 52C29 49 12 38 12 24.5 12 17.6 17.4 12 24 12c3.6 0 6.6 1.8 8 4.4C33.4 13.8 36.4 12 40 12c6.6 0 12 5.6 12 12.5C52 38 35 49 32 52Z' fill='%23C85C88'/%3E%3C/svg%3E">
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140b21'/%3E%3Cpath d='M32 52C29 49 12 38 12 24.5 12 17.6 17.4 12 24 12c3.6 0 6.6 1.8 8 4.4C33.4 13.8 36.4 12 40 12c6.6 0 12 5.6 12 12.5C52 38 35 49 32 52Z' fill='%23e9c27c'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <style>
     @font-face {
@@ -16563,6 +16563,867 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
     }
   }
 
+  /* ==========================================================================
+     STORY MODE V5 — NOIR ROYALE
+     Premium dark-gold redesign: velvet night backdrop, animated aurora,
+     champagne-gold type, glass cards and a new details -> WhatsApp chapter.
+     ========================================================================== */
+  :root {
+    --n-ink: #0b0613;
+    --n-ink2: #140b21;
+    --n-plum: #24133a;
+    --n-glass: rgba(28, 16, 46, .66);
+    --n-glass2: rgba(15, 8, 27, .84);
+    --n-gold: #e9c27c;
+    --n-gold2: #f9e6bd;
+    --n-gold3: #c9964a;
+    --n-rose: #ff8fb8;
+    --n-rose2: #ffc2da;
+    --n-ivory: #fbf1f6;
+    --n-soft: #d3bfd1;
+    --n-dim: #a892ae;
+    --n-line: rgba(233, 194, 124, .3);
+    --n-line2: rgba(233, 194, 124, .16);
+    --n-shadow: 0 30px 64px -32px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14);
+    --n-goldgrad: linear-gradient(120deg, #f9e6bd 0%, #e9c27c 28%, #fff4da 50%, #e9c27c 72%, #f9e6bd 100%);
+  }
+
+  @keyframes v5Aurora {
+    0% { transform: translate3d(-2%, -1%, 0) scale(1) }
+    50% { transform: translate3d(2.5%, 2%, 0) scale(1.08) }
+    100% { transform: translate3d(-1.5%, 2.5%, 0) scale(1.04) }
+  }
+
+  @keyframes v5Shimmer {
+    0% { background-position: 0% 50% }
+    100% { background-position: 220% 50% }
+  }
+
+  @keyframes v5Drift {
+    0% { transform: translate3d(0, 0, 0) scale(1) }
+    100% { transform: translate3d(4%, -3%, 0) scale(1.1) }
+  }
+
+  @keyframes v5Glow {
+    0%, 100% { opacity: .55 }
+    50% { opacity: 1 }
+  }
+
+  @keyframes v5CardIn {
+    0% { opacity: 0; transform: translateY(26px) scale(.97) }
+    100% { opacity: 1; transform: none }
+  }
+
+  html { color-scheme: dark }
+  html, body { background: #0b0613 }
+  body { color: var(--n-ivory) }
+  ::selection { background: rgba(233, 194, 124, .4); color: #fff8ec }
+
+  html.story .story-scene {
+    color: var(--n-ivory);
+    scrollbar-color: rgba(233, 194, 124, .35) transparent
+  }
+  html.story .story-scene::-webkit-scrollbar-thumb { background: rgba(233, 194, 124, .32) }
+  html.story .story-scene::before,
+  html.story .story-scene::after { display: none !important }
+  html.story .story-scene,
+  html.story .story-scene.section,
+  html.story .hero.story-scene,
+  html.story .finale.story-scene { background: transparent !important }
+
+  /* ---------- 1. night sky + living aurora behind every slide ---------- */
+  html.story #main {
+    background:
+      radial-gradient(90% 70% at 50% 0%, #1d0f31 0%, rgba(29, 15, 49, 0) 62%),
+      radial-gradient(80% 70% at 50% 100%, #1a0c2a 0%, rgba(26, 12, 42, 0) 60%),
+      #0b0613
+  }
+  html.story #main::before {
+    content: "";
+    position: absolute;
+    inset: -18%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(36% 32% at 18% 22%, rgba(255, 104, 168, .34) 0%, rgba(255, 104, 168, 0) 70%),
+      radial-gradient(34% 30% at 82% 16%, rgba(233, 194, 124, .26) 0%, rgba(233, 194, 124, 0) 70%),
+      radial-gradient(40% 38% at 76% 84%, rgba(124, 92, 255, .3) 0%, rgba(124, 92, 255, 0) 72%),
+      radial-gradient(32% 30% at 18% 82%, rgba(255, 130, 92, .16) 0%, rgba(255, 130, 92, 0) 70%);
+    filter: blur(12px);
+    animation: v5Aurora 26s ease-in-out infinite alternate
+  }
+  html.story #main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 240, 214, .6) 1px, transparent 1.5px);
+    background-size: 36px 36px;
+    opacity: .38;
+    -webkit-mask-image: radial-gradient(76% 66% at 50% 40%, #000 12%, transparent 82%);
+    mask-image: radial-gradient(76% 66% at 50% 40%, #000 12%, transparent 82%)
+  }
+  html.story .story-scene > .container,
+  html.story .story-scene > .finale-inner { position: relative; z-index: 2 }
+
+  html.story .story-aura { opacity: .9 }
+  html.story .story-aura i:nth-child(1) {
+    background: radial-gradient(circle, rgba(255, 110, 172, .26) 0%, rgba(0, 0, 0, 0) 62%);
+    animation: v5Drift 20s ease-in-out infinite alternate
+  }
+  html.story .story-aura i:nth-child(2) {
+    background: radial-gradient(circle, rgba(233, 194, 124, .2) 0%, rgba(0, 0, 0, 0) 62%);
+    animation: v5Drift 25s ease-in-out infinite alternate-reverse
+  }
+  html.story .story-aura i:nth-child(3) {
+    background: radial-gradient(circle, rgba(140, 104, 255, .22) 0%, rgba(0, 0, 0, 0) 64%);
+    animation: v5Drift 22s ease-in-out infinite alternate
+  }
+  html.story .story-scene > [class$="-decor"] { opacity: .5 }
+
+  /* ---------- 2. chapter typography ---------- */
+  .section-title,
+  html.story .story-scene .section-title {
+    color: var(--n-ivory);
+    text-shadow: 0 14px 44px rgba(0, 0, 0, .6)
+  }
+  .section-title .accent,
+  html.story .story-scene .section-title .accent,
+  .finale-title .ft-name {
+    background-image: var(--n-goldgrad);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none !important;
+    animation: v5Shimmer 7s linear infinite
+  }
+  .script-label,
+  html.story .story-scene .script-label {
+    color: var(--n-rose2);
+    text-shadow: 0 2px 18px rgba(255, 120, 170, .38)
+  }
+  .chapter-no,
+  html.story .story-scene .chapter-no {
+    background: rgba(233, 194, 124, .12);
+    color: var(--n-gold2);
+    border: 1px solid var(--n-line);
+    box-shadow: 0 0 20px -6px rgba(233, 194, 124, .55), inset 0 1px 0 rgba(255, 244, 220, .2)
+  }
+  .section-lead,
+  html.story .story-scene .section-lead { color: var(--n-soft); text-shadow: none }
+  .section-head::after { background: linear-gradient(90deg, transparent, var(--n-gold), transparent) !important; box-shadow: 0 0 18px rgba(233, 194, 124, .45) }
+  .title-ico,
+  .section-head .title-ico { color: var(--n-gold) !important; fill: currentColor }
+
+  /* ---------- 3. buttons ---------- */
+  .btn--primary {
+    color: #2a1326;
+    background: linear-gradient(135deg, #fff0cf 0%, #e9c27c 46%, #c9964a 100%);
+    box-shadow: 0 18px 34px -14px rgba(233, 194, 124, .55), 0 4px 0 #8f6a35, inset 0 1px 0 rgba(255, 255, 255, .65);
+    text-shadow: none
+  }
+  .btn--primary:hover {
+    box-shadow: 0 22px 40px -14px rgba(233, 194, 124, .7), 0 5px 0 #8f6a35, inset 0 1px 0 rgba(255, 255, 255, .7)
+  }
+  .btn--primary:active { box-shadow: 0 8px 18px -10px rgba(233, 194, 124, .6), 0 1px 0 #8f6a35 }
+  .btn--cream {
+    background: linear-gradient(180deg, rgba(44, 26, 68, .9) 0%, rgba(20, 11, 36, .94) 100%);
+    color: var(--n-gold2);
+    border: 1px solid var(--n-line);
+    box-shadow: 0 18px 36px -16px rgba(0, 0, 0, .85), 0 4px 0 rgba(112, 82, 40, .7), inset 0 1px 0 rgba(255, 244, 220, .16)
+  }
+  .btn--cream:active { box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .8), 0 1px 0 rgba(112, 82, 40, .7) }
+  .btn--primary:focus-visible,
+  .btn--cream:focus-visible {
+    outline: 3px solid var(--n-gold);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 7px rgba(233, 194, 124, .18), 0 16px 28px -12px rgba(0, 0, 0, .6)
+  }
+  .btn::before { background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, .5) 46%, transparent 62%) }
+
+  /* little heart buttons */
+  .love-heart {
+    background: radial-gradient(circle at 35% 25%, #ffc0da, #f06a9d 62%, #c73d74) !important;
+    color: #fff !important;
+    border-color: rgba(255, 224, 236, .6) !important;
+    box-shadow: 0 12px 24px -10px rgba(240, 106, 157, .7), inset 0 1px 0 rgba(255, 255, 255, .5) !important
+  }
+
+  /* ---------- 4. opening gate ---------- */
+  .gate {
+    background:
+      radial-gradient(60% 46% at 50% 18%, rgba(255, 110, 170, .22) 0%, rgba(255, 110, 170, 0) 68%),
+      radial-gradient(52% 42% at 84% 78%, rgba(233, 194, 124, .18) 0%, rgba(233, 194, 124, 0) 70%),
+      radial-gradient(56% 46% at 12% 84%, rgba(124, 92, 255, .22) 0%, rgba(124, 92, 255, 0) 70%),
+      linear-gradient(165deg, #100819 0%, #150b24 44%, #0b0613 100%) !important;
+    animation: none
+  }
+  .gate::before {
+    background: radial-gradient(rgba(255, 240, 214, .55) 1.5px, transparent 2px) 0 0/32px 32px;
+    opacity: .35;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 42%, #000 10%, transparent 80%);
+    mask-image: radial-gradient(70% 60% at 50% 42%, #000 10%, transparent 80%)
+  }
+  .gate-blob {
+    width: 70vw; height: 70vw; max-width: 680px; max-height: 680px; border-radius: 50%;
+    filter: blur(20px)
+  }
+  .gate-blob--1 { background: radial-gradient(circle, rgba(255, 110, 170, .34) 0%, rgba(255, 110, 170, 0) 68%) }
+  .gate-blob--2 { background: radial-gradient(circle, rgba(124, 92, 255, .3) 0%, rgba(124, 92, 255, 0) 70%) }
+  .gate-blob--3 { background: radial-gradient(circle, rgba(233, 194, 124, .26) 0%, rgba(233, 194, 124, 0) 70%) }
+  .gate-eyebrow,
+  .gate-eyebrow { color: var(--n-gold2) !important; background: rgba(24, 13, 40, .6) !important; border: 1px solid var(--n-line) !important; box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 244, 220, .16) !important }
+  .gate-eyebrow .ico { color: var(--n-gold) }
+  .gate-title { color: var(--n-ivory) }
+  .gate-hi {
+    background: var(--n-goldgrad);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none !important;
+    filter: drop-shadow(0 10px 28px rgba(233, 194, 124, .35));
+    animation: v5Shimmer 8s linear infinite
+  }
+  .gate-line { background: linear-gradient(180deg, #fffaf3 0%, #efdcea 55%, #c9a9c0 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none }
+  .gate-sub { color: var(--n-soft) }
+  .gate-note { color: var(--n-gold2); opacity: .9 }
+  .gate-continue {
+    background: rgba(22, 12, 38, .72) !important;
+    border: 1px solid var(--n-line) !important;
+    color: var(--n-ivory) !important;
+    box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14)
+  }
+  .gate-continue b, .gate-continue__no { color: var(--n-gold2) }
+  .gate-teddy, .gate-kitty { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45)) }
+
+  /* ---------- 5. HUD: chip, autoplay, dock, chapter sheet ---------- */
+  .story-progress { background: rgba(233, 194, 124, .1); height: 3px }
+  .story-progress span { background: linear-gradient(90deg, #ff8fb8, #e9c27c 55%, #fff0cf); box-shadow: 0 0 14px rgba(233, 194, 124, .8) }
+  .story-chip,
+  .story-auto,
+  .story-nav,
+  .story-more,
+  .story-tip {
+    background: rgba(20, 11, 36, .74) !important;
+    border: 1px solid var(--n-line) !important;
+    color: var(--n-ivory) !important;
+    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    backdrop-filter: blur(16px) !important
+  }
+  .story-chip:hover, .story-auto:hover { background: rgba(34, 20, 56, .86) !important }
+  .story-chip__no { color: var(--n-gold) }
+  .story-chip__count { background: rgba(233, 194, 124, .14); color: var(--n-gold2); border: 1px solid var(--n-line2) }
+  .story-chip__ico { color: var(--n-gold) }
+  .story-auto { color: var(--n-gold2) !important }
+  .story-auto.is-on { background: linear-gradient(140deg, #f9e6bd, #e9c27c 50%, #c9964a) !important; color: #2a1326 !important; border-color: rgba(255, 244, 220, .6) !important }
+  .story-auto__ring .story-auto__bar { stroke: #2a1326 }
+  .story-more { color: var(--n-gold) !important }
+  .story-nav { background: rgba(18, 10, 32, .78) !important }
+  .story-btn { color: var(--n-gold2) }
+  .story-btn:hover:not(:disabled) { background: rgba(233, 194, 124, .14) }
+  .story-dot__core { background: rgba(233, 194, 124, .32) }
+  .story-dot[aria-selected="true"] .story-dot__core { background: linear-gradient(135deg, #fff0cf, #e9c27c 55%, #ff8fb8); box-shadow: 0 0 0 3px rgba(233, 194, 124, .18), 0 0 16px rgba(233, 194, 124, .75) }
+  .story-dot:hover .story-dot__core { background: rgba(233, 194, 124, .6) }
+  .story-dot[aria-selected="true"]:hover .story-dot__core { background: linear-gradient(135deg, #fff0cf, #e9c27c 55%, #ff8fb8) }
+  .story-tip { color: var(--n-soft) !important }
+  .story-sheet__backdrop { background: radial-gradient(circle at 50% 40%, rgba(26, 14, 46, .72), rgba(6, 3, 12, .9)) !important }
+  .story-sheet__card {
+    background: linear-gradient(165deg, #241338 0%, #170c28 58%, #100820 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  .story-sheet__eyebrow { color: var(--n-gold) !important }
+  .story-sheet__title { color: var(--n-ivory) !important }
+  .story-sheet__close { background: rgba(34, 20, 56, .85) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important; box-shadow: none !important }
+  .story-jump { background: rgba(24, 13, 40, .55) !important; border: 1px solid var(--n-line2) !important; color: var(--n-ivory) !important }
+  .story-jump:hover { background: rgba(233, 194, 124, .1) !important; border-color: var(--n-line) !important }
+  .story-jump__no { background: rgba(233, 194, 124, .14) !important; color: var(--n-gold2) !important; box-shadow: inset 0 0 0 1px var(--n-line2) !important }
+  .story-jump.is-visited .story-jump__no { background: linear-gradient(135deg, #f9e6bd, #e9c27c) !important; color: #2a1326 !important; box-shadow: 0 0 14px rgba(233, 194, 124, .5) !important }
+  .story-jump__txt strong { color: var(--n-ivory) }
+  .story-jump__txt small { color: var(--n-soft) !important }
+  .story-jump__ico { color: var(--n-gold) }
+  .story-jump[aria-current="true"] { background: rgba(233, 194, 124, .14) !important; border-color: var(--n-line) !important; box-shadow: inset 0 0 0 1px var(--n-line2) }
+  .story-mark { -webkit-text-stroke: 1.5px rgba(233, 194, 124, .17) !important; color: transparent !important }
+
+  html.story .story-petal--heart { color: rgba(255, 143, 184, .8) }
+  html.story .story-petal--sparkle { color: rgba(233, 194, 124, .85) }
+  html.story .story-petal--petal { color: rgba(255, 205, 220, .7) }
+
+  .music-btn {
+    background: linear-gradient(145deg, #fff0cf 0%, #e9c27c 48%, #c08a45 100%) !important;
+    border-color: rgba(255, 244, 220, .7) !important;
+    box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .8), 0 0 0 5px rgba(233, 194, 124, .14), inset 0 2px 0 rgba(255, 255, 255, .5) !important
+  }
+  .music-eq i { background: #2a1326 !important }
+  .music-badge { background: rgba(24, 13, 40, .9) !important; color: var(--n-gold2) !important }
+  .music-hint {
+    background: rgba(20, 11, 36, .84) !important;
+    border: 1px solid var(--n-line) !important;
+    color: var(--n-ivory) !important;
+    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .9) !important
+  }
+  .music-btn::after { border-color: rgba(233, 194, 124, .55) !important }
+  .toast {
+    background: rgba(17, 9, 30, .95) !important;
+    border: 1px solid var(--n-line) !important;
+    color: var(--n-ivory) !important;
+    box-shadow: 0 18px 38px -16px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  .skip-link { background: var(--n-gold); color: #2a1326 !important }
+
+  /* ---------- 6. home / welcome ---------- */
+  .hero-pill,
+  html.story #home .hero-pill {
+    background: rgba(22, 12, 38, .66) !important;
+    border: 1px solid var(--n-line) !important;
+    color: var(--n-gold2) !important;
+    box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  .hero-pill .ico { color: var(--n-gold) }
+  .hero-title .ht-line--one {
+    background: linear-gradient(180deg, #fff7e8 0%, #f4dcae 52%, #d6a860 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 14px 36px rgba(233, 194, 124, .28))
+  }
+  .hero-title .ht-line--two {
+    background: linear-gradient(180deg, #ffe0ee 0%, #ff9cc6 52%, #e56a9c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 14px 36px rgba(255, 120, 170, .32))
+  }
+  .ht-bang { color: inherit; -webkit-text-fill-color: inherit }
+  .hero-dear { color: var(--n-soft) }
+  .hero-dear .script-name {
+    background: var(--n-goldgrad);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    animation: v5Shimmer 8s linear infinite
+  }
+  .hero-dear .ico { color: var(--n-rose) }
+  .hero-desc { color: var(--n-soft) !important }
+  .hero-badge,
+  html.story #home .hero-badge {
+    background: rgba(20, 11, 36, .8) !important;
+    border: 1px solid var(--n-line) !important;
+    color: var(--n-gold2) !important;
+    box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  .hero-badge .ico { color: var(--n-rose) }
+  .hero-stage__halo { background: radial-gradient(circle, rgba(233, 194, 124, .32) 0%, rgba(255, 120, 170, .16) 40%, rgba(255, 255, 255, 0) 68%) !important }
+  .hero-stage__ring { border-color: rgba(233, 194, 124, .35) !important }
+  .hero-stage__dots {
+    background-image: radial-gradient(rgba(233, 194, 124, .5) 1.5px, transparent 2px) !important;
+    opacity: .7
+  }
+  .hero-stage::before { background: radial-gradient(circle, rgba(255, 220, 170, .14) 0%, rgba(255, 220, 170, 0) 66%) !important }
+  .hero-note,
+  html.story #home .hero-note {
+    background: linear-gradient(160deg, rgba(42, 24, 66, .86) 0%, rgba(17, 9, 30, .92) 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 26px 48px -26px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 44px -22px rgba(233, 194, 124, .35) !important
+  }
+  .hero-note .tape { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important; opacity: .85 }
+  .hero-note__text { color: var(--n-ivory) !important }
+  .hero-note__sign { color: var(--n-gold) !important }
+  .scroll-cue { color: var(--n-gold2) !important }
+  .scroll-cue__arrow { background: rgba(233, 194, 124, .14) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important }
+  .hero .floating-heart { color: var(--n-rose) }
+
+  /* ---------- 7. cake ---------- */
+  .wish-arch,
+  html.story #wish .wish-arch {
+    background: linear-gradient(180deg, rgba(48, 28, 76, .82) 0%, rgba(18, 10, 32, .9) 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 36px 74px -36px rgba(0, 0, 0, .95), 0 0 70px -18px rgba(233, 194, 124, .32), inset 0 1px 0 rgba(255, 244, 220, .18) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px)
+  }
+  .wish-arch::before, .wish-arch::after { border-color: rgba(233, 194, 124, .26) !important }
+  .wish-halo { background: radial-gradient(circle, rgba(255, 224, 170, .26) 0%, rgba(255, 120, 170, .16) 38%, rgba(255, 255, 255, 0) 66%) !important }
+  .wish-hint { background: rgba(18, 10, 32, .7) !important; border: 1px solid var(--n-line2) !important; color: var(--n-soft) !important; box-shadow: none !important }
+  .wish-result { color: var(--n-gold2) !important; text-shadow: 0 0 26px rgba(233, 194, 124, .55) !important }
+  .wish-relight-note { color: var(--n-dim) !important }
+  .wish-star, .wish-spark { color: var(--n-gold) !important; fill: currentColor }
+
+  /* ---------- 8. scrapbook: polaroid prints on velvet ---------- */
+  html.story #scrapbook .scrapbook-board {
+    background: linear-gradient(160deg, rgba(40, 24, 64, .8) 0%, rgba(16, 9, 28, .88) 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 36px 74px -36px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 70px -24px rgba(233, 194, 124, .28) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px)
+  }
+  html.story #scrapbook .scrapbook-board::before { border-color: var(--n-line2) !important }
+  html.story #scrapbook .scrapbook-board>.tape {
+    background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .38) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important;
+    opacity: .9
+  }
+  html.story #scrapbook .scrapbook-board .scrap-card .scrap-paper,
+  html.story #scrapbook .scrapbook-board .scrap-card--a .scrap-paper,
+  html.story #scrapbook .scrapbook-board .scrap-card--b .scrap-paper,
+  html.story #scrapbook .scrapbook-board .scrap-card--c .scrap-paper,
+  html.story #scrapbook .scrapbook-board .scrap-card--d .scrap-paper,
+  html.story #scrapbook .scrapbook-board .scrap-card--e .scrap-paper {
+    background: linear-gradient(180deg, #fffdf8 0%, #f7ecdb 100%) !important;
+    border-color: rgba(233, 194, 124, .55) !important;
+    box-shadow: 0 26px 46px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(233, 194, 124, .35), inset 0 1px 0 #fff !important
+  }
+  html.story #scrapbook .scrapbook-board .scrap-card .scrap-tape {
+    background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .4) 0 4px, transparent 4px 8px), linear-gradient(90deg, #c9964a, #e9c27c) !important
+  }
+  html.story #scrapbook .scrapbook-board .scrap-card .scrap-caption { color: #442636 }
+  html.story #scrapbook .scrapbook-board .scrap-card .scrap-no { color: var(--n-gold3) }
+  html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-paper {
+    background: linear-gradient(160deg, rgba(50, 28, 78, .96) 0%, rgba(20, 11, 36, .98) 100%) !important;
+    border-color: var(--n-line) !important;
+    box-shadow: 0 26px 46px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(233, 194, 124, .28), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  .scrap-card--f .scrap-ps p, html.story #scrapbook .scrap-card--f .scrap-ps p { color: var(--n-ivory) !important }
+  .scrap-ps__label, html.story #scrapbook .scrap-ps__label { color: var(--n-gold) !important }
+  .scrap-ps__sign, html.story #scrapbook .scrap-ps__sign { color: var(--n-rose2) !important }
+  .scrap-card--f .scrap-no, html.story #scrapbook .scrap-card--f .scrap-no { color: var(--n-gold) !important }
+  .scrap-seal {
+    background: linear-gradient(145deg, #fff0cf, #e9c27c 52%, #c9964a) !important;
+    color: #2a1326 !important;
+    box-shadow: 0 12px 22px -10px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .6) !important
+  }
+  .scrap-seal small, .scrap-seal strong { color: #2a1326 !important }
+
+  /* ---------- 9. reasons: glass flip cards ---------- */
+  .reason-face {
+    border-color: var(--n-line) !important;
+    box-shadow: 0 26px 46px -28px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 40px -20px color-mix(in srgb, var(--ra) 70%, transparent) !important
+  }
+  .reason-face--front {
+    background:
+      radial-gradient(circle at 82% 14%, color-mix(in srgb, var(--ra) 28%, transparent) 0%, transparent 48%),
+      linear-gradient(155deg, rgba(44, 26, 68, .93) 0%, rgba(18, 10, 32, .96) 100%) !important
+  }
+  .reason-face--front::after { border-color: rgba(233, 194, 124, .28) !important }
+  .reason-face--back {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 224, 170, .14) 0%, transparent 46%),
+      linear-gradient(155deg, rgba(56, 30, 84, .97) 0%, rgba(22, 12, 38, .98) 100%) !important;
+    border-color: var(--n-line) !important
+  }
+  .reason-no { background: rgba(233, 194, 124, .14) !important; color: var(--n-gold2) !important; border: 1px solid var(--n-line2); box-shadow: none !important }
+  .reason-ico { background: rgba(233, 194, 124, .1) !important; color: var(--n-gold2) !important; box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .8), inset 0 0 0 1px var(--n-line) !important }
+  .reason-tap { color: var(--n-rose2) !important }
+  .reason-back-ico { color: var(--n-gold) !important }
+  .reason-text { color: var(--n-ivory) !important }
+  .reason-card:focus-visible { outline-color: var(--n-gold) !important }
+
+  /* ---------- 10. letter ---------- */
+  .envelope { filter: drop-shadow(0 26px 34px rgba(0, 0, 0, .55)) }
+  .letter-paper { box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .9), 0 0 0 1px rgba(233, 194, 124, .45), inset 0 1px 0 #fff !important }
+  .letter-hint { color: var(--n-soft) !important }
+  .letter-stage .letter-clip { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .5)) }
+
+  /* ---------- 11. gifts: noir boxes + surprise card ---------- */
+  html.story #gifts .gift-card,
+  html.story #gifts .gift-card[data-gift="1"],
+  html.story #gifts .gift-card[data-gift="2"],
+  .gift-card,
+  .gift-card[data-gift="1"],
+  .gift-card[data-gift="2"] {
+    background: linear-gradient(165deg, rgba(46, 28, 70, .88) 0%, rgba(18, 10, 32, .94) 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 32px 58px -32px rgba(0, 0, 0, .92), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 54px -24px rgba(233, 194, 124, .32) !important
+  }
+  html.story #gifts .gift-card.is-open {
+    box-shadow: 0 36px 62px -32px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .18), 0 0 64px -18px rgba(233, 194, 124, .55) !important
+  }
+  html.story #gifts .gift-card::before { background: radial-gradient(circle, rgba(255, 224, 170, .2), rgba(255, 255, 255, 0) 70%) !important }
+  html.story #gifts .gift-stage,
+  html.story #gifts .gift-card.is-open .gift-stage {
+    background: radial-gradient(circle at 50% 34%, rgba(255, 220, 170, .14), transparent 62%), linear-gradient(170deg, rgba(10, 6, 20, .62), rgba(10, 6, 20, .28)) !important;
+    box-shadow: inset 0 0 0 1px var(--n-line2), 0 0 0 2px rgba(233, 194, 124, .08) !important
+  }
+  html.story #gifts .gift-open__label {
+    background: rgba(12, 7, 22, .74) !important;
+    border: 1px solid var(--n-line) !important;
+    color: var(--n-gold2) !important;
+    box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .8) !important
+  }
+  html.story #gifts .gift-card.is-open .gift-open__label { color: var(--n-gold2) !important }
+  .gift-no, html.story #gifts .gift-no { background: rgba(233, 194, 124, .14) !important; color: var(--n-gold2) !important; box-shadow: inset 0 0 0 1px var(--n-line2) !important }
+  .gift-title, html.story #gifts .gift-title { color: var(--n-ivory) !important }
+  .gift-reveal__eyebrow { color: var(--n-gold) !important }
+  .gift-reveal__text { color: var(--n-ivory) !important }
+  .gift-reveal__sign { color: var(--n-rose2) !important }
+  .gift-reveal__heart { color: var(--n-rose) !important }
+  html.story #gifts .gift-modal__backdrop { background: radial-gradient(circle at 50% 42%, rgba(24, 13, 42, .78), rgba(7, 4, 13, .92)) !important }
+  html.story #gifts .gift-modal__card {
+    background: linear-gradient(165deg, #26143c 0%, #180d2a 55%, #120a20 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 42px 84px -34px rgba(0, 0, 0, .96), 0 0 0 1px rgba(233, 194, 124, .16), 0 0 70px -24px rgba(233, 194, 124, .35), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  html.story #gifts .gift-modal__tape { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .35) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important; opacity: .95 }
+  html.story #gifts .gift-modal__close { background: rgba(34, 20, 56, .9) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important; box-shadow: none !important }
+  html.story #gifts .gift-modal__from { color: var(--n-gold) !important; opacity: .9 }
+  html.story #gifts .gift-modal__label { background: rgba(233, 194, 124, .12) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important }
+  html.story #gifts .gift-modal__title { color: var(--n-gold2) !important }
+  html.story #gifts .gift-modal__text { color: var(--n-ivory) !important }
+  html.story #gifts .gift-modal__sign { color: var(--n-rose2) !important }
+  html.story #gifts .gift-modal__heart { color: var(--n-rose) !important }
+
+  /* ---------- 12. balloons ---------- */
+  .balloon-board,
+  html.story #balloons .balloon-board {
+    background: linear-gradient(165deg, rgba(42, 24, 66, .82) 0%, rgba(16, 9, 28, .9) 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 38px 74px -40px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 70px -24px rgba(233, 194, 124, .28) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px)
+  }
+  .pop-balloon__note {
+    background: rgba(12, 7, 22, .86) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  .pop-balloon__msg, html.story #balloons .pop-balloon__msg { color: var(--n-gold2) !important }
+  .balloon-foot p, .balloon-foot { color: var(--n-soft) }
+  .balloon-count { background: rgba(233, 194, 124, .14) !important; color: var(--n-gold2) !important; border: 1px solid var(--n-line2) }
+
+  /* ---------- 13. sweet notes jar ---------- */
+  .jar-note,
+  html.story #jar .jar-note {
+    background: linear-gradient(160deg, rgba(42, 25, 66, .9) 0%, rgba(16, 9, 28, .95) 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 30px 52px -30px rgba(0, 0, 0, .92), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 50px -24px rgba(233, 194, 124, .3) !important
+  }
+  .jar-note__tape { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important; opacity: .9 }
+  .jar-note__text, html.story #jar .jar-note__text { color: var(--n-ivory) !important }
+  .jar-note__count, html.story #jar .jar-note__count { background: rgba(233, 194, 124, .12) !important; color: var(--n-gold2) !important; border: 1px solid var(--n-line2) }
+  .jar-art__glow { background: radial-gradient(circle, rgba(233, 194, 124, .32) 0%, rgba(255, 120, 170, .14) 44%, rgba(255, 255, 255, 0) 72%) !important }
+
+  /* ---------- 14. wish wall ---------- */
+  .wall-feature,
+  html.story #wishes .wall-feature {
+    background: linear-gradient(160deg, rgba(44, 26, 68, .86) 0%, rgba(16, 9, 28, .92) 100%) !important;
+    border: 1.5px dashed var(--n-line) !important;
+    box-shadow: 0 26px 48px -26px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  .wall-feature p, html.story #wishes .wall-feature p { color: var(--n-ivory) !important; text-shadow: none }
+  .wall-feature__sign, html.story #wishes .wall-feature__sign { color: var(--n-gold) !important }
+  .wall-feature__heart { background: radial-gradient(circle at 35% 25%, #ffc0da, #f06a9d 62%, #c73d74) !important; box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .7) !important }
+  .wall-feature__heart .ico { color: #fff !important }
+  .wall-feature__tape { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important; opacity: .9 }
+  .wish-float,
+  html.story #wishes .wish-float {
+    background: linear-gradient(155deg, rgba(48, 28, 74, .92) 0%, rgba(20, 11, 36, .94) 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 22px 36px -22px rgba(0, 0, 0, .92), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 34px -20px color-mix(in srgb, var(--c2) 60%, transparent) !important
+  }
+  .wish-float::before, html.story #wishes .wish-float::before {
+    background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 4px, transparent 4px 8px), linear-gradient(90deg, #c9964a, #e9c27c) !important;
+    opacity: .92
+  }
+  .wish-float::after, html.story #wishes .wish-float::after { border-color: rgba(233, 194, 124, .3) !important }
+  .wish-ico, html.story #wishes .wish-ico { background: rgba(233, 194, 124, .12) !important; color: var(--n-gold2) !important; box-shadow: inset 0 0 0 1px var(--n-line2) !important }
+  .wish-text, html.story #wishes .wish-text { color: var(--n-ivory) !important }
+  .wall-foot p, html.story #wishes .wall-foot p { color: var(--n-soft) !important }
+
+  /* ---------- 15. scratch card ---------- */
+  .scratch-card,
+  html.story #scratch .scratch-card {
+    background: linear-gradient(165deg, rgba(42, 24, 66, .86) 0%, rgba(16, 9, 28, .92) 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 40px 74px -42px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 70px -24px rgba(233, 194, 124, .28) !important
+  }
+  .scratch-pad { background: linear-gradient(160deg, #2a1744 0%, #170d29 54%, #120a20 100%) !important; box-shadow: inset 0 0 0 1px var(--n-line2), 0 18px 32px -24px rgba(0, 0, 0, .9) !important }
+  .scratch-reveal {
+    background:
+      radial-gradient(circle at 16% 18%, rgba(255, 224, 170, .16) 0%, transparent 36%),
+      radial-gradient(circle at 86% 84%, rgba(255, 120, 170, .16) 0%, transparent 42%),
+      linear-gradient(160deg, #2c1846 0%, #1a0e2c 56%, #130a22 100%) !important
+  }
+  .scratch-reveal__eyebrow { color: var(--n-gold) !important }
+  .scratch-msg { color: var(--n-ivory) !important }
+  .scratch-reveal__hearts { color: var(--n-rose) !important }
+  .scratch-status { color: var(--n-soft) !important }
+  .scratch-skip { color: var(--n-soft) !important; text-decoration-color: rgba(233, 194, 124, .5) !important }
+  .scratch-skip:hover { color: var(--n-gold2) !important }
+
+  /* ---------- 16. YOUR DETAILS (WhatsApp chapter) ---------- */
+  .details { position: relative }
+  .details-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+  .details-decor .twinkle--1 { left: 12%; top: 20% }
+  .details-decor .twinkle--2 { right: 13%; bottom: 22% }
+  .details-heart--1 { left: 16%; bottom: 24%; width: 22px; height: 22px; --fc: var(--n-rose) }
+  .details-heart--2 { right: 17%; top: 24%; width: 16px; height: 16px; --fc: var(--n-gold) }
+  .details-card {
+    position: relative;
+    width: min(100%, 520px);
+    margin: 0 auto;
+    padding: clamp(14px, 3.4vw, 24px);
+    border-radius: clamp(22px, 5vw, 30px);
+    background:
+      radial-gradient(120% 90% at 50% -10%, rgba(233, 194, 124, .16) 0%, rgba(233, 194, 124, 0) 60%),
+      linear-gradient(160deg, rgba(46, 27, 72, .9) 0%, rgba(20, 11, 36, .95) 100%);
+    border: 1px solid var(--n-line);
+    box-shadow: 0 36px 74px -36px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .16), 0 0 70px -26px rgba(233, 194, 124, .38);
+    overflow: hidden;
+    animation: v5Glow 5.6s ease-in-out infinite
+  }
+  .details-card::before {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--n-gold2), transparent);
+    opacity: .8;
+    pointer-events: none
+  }
+  .details-form { display: grid; gap: 10px; text-align: left }
+  .details-field { display: grid; gap: 5px; min-width: 0 }
+  .details-label {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--n-gold);
+    padding-left: 4px
+  }
+  .details-input {
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    border-radius: 14px;
+    background: rgba(9, 5, 18, .66);
+    border: 1px solid var(--n-line2);
+    color: var(--n-ivory);
+    font-family: var(--f-body);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease
+  }
+  .details-input::placeholder { color: #9a86a4; font-weight: 500 }
+  .details-input:hover { border-color: var(--n-line) }
+  .details-input:focus {
+    border-color: var(--n-gold);
+    background: rgba(9, 5, 18, .82);
+    box-shadow: 0 0 0 4px rgba(233, 194, 124, .16), 0 0 22px -6px rgba(233, 194, 124, .5)
+  }
+  .details-input.is-invalid { border-color: #ff7a9c; box-shadow: 0 0 0 4px rgba(255, 122, 156, .16) }
+  .details-select {
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23e9c27c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    background-size: 16px 16px;
+    cursor: pointer
+  }
+  .details-select:invalid { color: #9a86a4 }
+  .details-select option, .details-select optgroup { background: #1b1029; color: var(--n-ivory) }
+  .details-send { width: 100%; margin-top: 4px; min-height: 50px; gap: .5rem }
+  .details-send__ico { width: 20px; height: 20px; flex: none }
+  .details-status {
+    text-align: center;
+    font-size: .78rem;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--n-soft);
+    margin: 0
+  }
+  .details-status.is-error { color: #ff9db8 }
+  @media (min-width: 620px) {
+    .details-form { grid-template-columns: 1fr 1fr; column-gap: 12px }
+    .details-send, .details-status { grid-column: 1 / -1 }
+  }
+
+  /* ---------- 17. finale ---------- */
+  html.story #celebration { background: transparent !important }
+  .finale {
+    --scallop: #150b22;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 110, 170, .26) 0%, rgba(255, 110, 170, 0) 40%),
+      radial-gradient(circle at 84% 74%, rgba(233, 194, 124, .2) 0%, rgba(233, 194, 124, 0) 44%),
+      linear-gradient(155deg, #2b1238 0%, #1c0d2c 46%, #0e0719 100%)
+  }
+  .finale::before { display: none }
+  .finale-glow { background: radial-gradient(circle, rgba(233, 194, 124, .26) 0%, rgba(255, 120, 170, .14) 38%, rgba(255, 255, 255, 0) 66%) !important }
+  .finale-eyebrow { color: var(--n-gold2) !important; text-shadow: 0 2px 18px rgba(233, 194, 124, .45) !important }
+  .finale-title { text-shadow: 0 14px 46px rgba(0, 0, 0, .65) !important }
+  .finale-title .ft-top { color: var(--n-ivory) }
+  .finale-title .ft-name { filter: drop-shadow(0 10px 30px rgba(233, 194, 124, .35)) }
+  .ft-emoji { color: var(--n-rose); fill: currentColor }
+  .finale-sub { color: var(--n-soft) !important; text-shadow: none }
+  .finale-art__halo { background: radial-gradient(circle, rgba(233, 194, 124, .3) 0%, rgba(255, 120, 170, .14) 42%, rgba(255, 255, 255, 0) 68%) !important }
+  .finale-seal { background: linear-gradient(145deg, #fff0cf, #e9c27c 52%, #c9964a) !important; color: #2a1326 !important; box-shadow: 0 12px 22px -10px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .6) !important }
+  .finale-seal .ico { color: #2a1326 !important }
+  .finale-btn {
+    background: linear-gradient(135deg, #fff0cf 0%, #e9c27c 46%, #c9964a 100%) !important;
+    color: #2a1326 !important;
+    border: 1px solid rgba(255, 244, 220, .65) !important;
+    box-shadow: 0 20px 36px -14px rgba(233, 194, 124, .55), 0 4px 0 #8f6a35, inset 0 1px 0 rgba(255, 255, 255, .65) !important
+  }
+  .finale-wish-btn {
+    background: rgba(16, 9, 28, .66) !important;
+    border: 1px solid var(--n-line) !important;
+    color: var(--n-ivory) !important;
+    box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px)
+  }
+  .finale-wish-btn:hover { background: rgba(40, 24, 64, .82) !important; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .2) !important }
+  .finale-wish-btn__ico { color: var(--n-gold) !important }
+  .finale-sign { color: var(--n-soft) !important }
+  .finale-sign .ico { color: var(--n-rose) !important }
+  .finale .finale-lantern { filter: drop-shadow(0 0 12px rgba(255, 190, 110, .45)) }
+  .finale-balloons .balloon { opacity: .88 }
+
+  /* ---------- 18. wish card popup ---------- */
+  .wish-modal__backdrop { background: radial-gradient(circle at 50% 40%, rgba(24, 13, 42, .8), rgba(6, 3, 12, .93)) !important }
+  .wish-modal__panel {
+    background: linear-gradient(165deg, #26143c 0%, #180d2a 55%, #120a20 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 42px 84px -30px rgba(0, 0, 0, .96), 0 0 0 1px rgba(233, 194, 124, .16), 0 0 70px -24px rgba(233, 194, 124, .35), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  .wish-modal__close { background: rgba(34, 20, 56, .9) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important; box-shadow: none !important }
+  .wish-modal__close:hover { background: rgba(233, 194, 124, .18) !important }
+  .wish-modal__eyebrow { color: var(--n-gold) !important }
+  .wish-modal__title { color: var(--n-ivory) !important }
+  .wish-modal__frame { background: linear-gradient(145deg, #fff0cf, #e9c27c 52%, #c9964a) !important; box-shadow: 0 24px 44px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(233, 194, 124, .4) !important }
+  .wish-modal__frame::before { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important }
+  .wish-modal__img { background: #120a20 !important }
+  .wishcard-btn--save {
+    color: #2a1326 !important;
+    background: linear-gradient(135deg, #fff0cf 0%, #e9c27c 46%, #c9964a 100%) !important;
+    box-shadow: 0 16px 28px -12px rgba(233, 194, 124, .55), inset 0 1px 0 rgba(255, 255, 255, .6) !important
+  }
+  .wishcard-btn--save:hover { box-shadow: 0 20px 34px -12px rgba(233, 194, 124, .65), inset 0 1px 0 rgba(255, 255, 255, .65) !important }
+  .wish-modal__hint { color: var(--n-dim) !important }
+
+  /* ---------- 19. quieter motion + phones ---------- */
+  @media (max-width: 640px) {
+    html.story .story-nav { background: rgba(18, 10, 32, .86) !important }
+    .wish-modal__backdrop { background: radial-gradient(circle at 50% 40%, rgba(24, 13, 42, .88), rgba(6, 3, 12, .96)) !important; -webkit-backdrop-filter: none; backdrop-filter: none }
+    html.story #gifts .gift-modal__backdrop { background: radial-gradient(circle at 50% 42%, rgba(24, 13, 42, .9), rgba(7, 4, 13, .96)) !important }
+  }
+  @media (max-height: 700px) {
+    .details-card { padding: 12px 14px }
+    .details-input { height: 46px }
+    .details-send { min-height: 46px }
+    .details-form { gap: 8px }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.story #main::before,
+    html.story .story-aura i,
+    .section-title .accent,
+    .gate-hi,
+    .hero-dear .script-name,
+    .finale-title .ft-name,
+    .details-card { animation: none !important }
+  }
+
+  /* ---------- V5 polish fixes ---------- */
+  .section-head::after {
+    height: 2px !important;
+    margin-top: .82rem !important;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent 0%, var(--n-gold) 18%, var(--n-gold2) 50%, var(--n-gold) 82%, transparent 100%) !important;
+    box-shadow: 0 0 16px rgba(233, 194, 124, .55) !important
+  }
+  html.story .story-scene [class$="-decor"] .twinkle,
+  html.story .story-scene [class$="-decor"] svg.twinkle {
+    width: 16px !important;
+    height: 16px !important;
+    max-width: 16px;
+    max-height: 16px
+  }
+  .details-decor .twinkle {
+    width: 18px;
+    height: 18px;
+    color: var(--n-gold);
+    filter: drop-shadow(0 0 6px rgba(233, 194, 124, .6))
+  }
+  .details-decor .floating-heart { width: 20px; height: 20px }
+
+  html.story .hero-note::before {
+    background: linear-gradient(180deg, rgba(233, 194, 124, .16), rgba(233, 194, 124, .06));
+    border: 1px solid var(--n-line2);
+    box-shadow: 0 14px 26px -18px rgba(0, 0, 0, .8)
+  }
+
+  html.story #wishes .wall-foot p,
+  .wall-foot p {
+    background: rgba(20, 11, 36, .72) !important;
+    border: 1px solid var(--n-line) !important;
+    color: var(--n-gold2) !important;
+    box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  html.story #wishes .wall-foot .love-heart { background: radial-gradient(circle at 35% 25%, #ffc0da, #f06a9d 62%, #c73d74) !important }
+
+  /* the 6th scrapbook card is a normal polaroid again; the P.S. note goes dark */
+  html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-paper {
+    background: linear-gradient(180deg, #fffdf8 0%, #f7ecdb 100%) !important;
+    border-color: rgba(233, 194, 124, .55) !important;
+    box-shadow: 0 26px 46px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(233, 194, 124, .35), inset 0 1px 0 #fff !important
+  }
+  html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-caption { color: #442636 !important }
+  html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-no { color: var(--n-gold3) !important }
+  html.story #scrapbook .scrap-ps__inner {
+    background:
+      radial-gradient(110% 80% at 50% 0%, rgba(233, 194, 124, .16) 0%, rgba(233, 194, 124, 0) 62%),
+      linear-gradient(160deg, rgba(48, 28, 74, .94) 0%, rgba(20, 11, 36, .96) 100%) !important;
+    border: 1px solid var(--n-line) !important;
+    box-shadow: 0 26px 46px -24px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important
+  }
+  html.story #scrapbook .scrap-ps p { color: var(--n-ivory) !important }
+  html.story #scrapbook .scrap-ps__label { color: var(--n-gold) !important }
+  html.story #scrapbook .scrap-ps__sign { color: var(--n-rose2) !important }
+  html.story #scrapbook .scrap-ps__tape {
+    background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important
+  }
+
+  /* ---------- V5 polish round 3 ---------- */
+  .gate .float-heart {
+    position: absolute;
+    opacity: .85
+  }
+  .gate .cloud,
+  html.story .story-scene .cloud { opacity: .1 !important }
+  .gate-flower { opacity: .55 }
+
+  .balloon-foot p,
+  html.story #balloons .balloon-foot p {
+    background: rgba(20, 11, 36, .72) !important;
+    border: 1px solid var(--n-line2) !important;
+    color: var(--n-soft) !important;
+    box-shadow: none !important
+  }
+  html.story #balloons .balloon-count { color: var(--n-gold2) !important }
+
+  /* gift modal sits above the scene decorations and fits the screen */
+  html.story #gifts .gift-modal { z-index: 60 }
+
+  .letter-paper>.tape {
+    background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important;
+    opacity: .92
+  }
+
 
   </style>
 </head>
@@ -17744,6 +18605,71 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
       </div>
     </section>
 
+    <!-- ============ YOUR DETAILS (WhatsApp) ============ -->
+    <section class="details section section--scallop" id="details" aria-labelledby="detailsTitle">
+      <div class="details-decor" aria-hidden="true">
+        <svg class="twinkle twinkle--1" viewBox="0 0 32 32">
+          <use href="#i-sparkle" />
+        </svg>
+        <svg class="twinkle twinkle--2" viewBox="0 0 32 32">
+          <use href="#i-sparkle" />
+        </svg>
+        <svg class="floating-heart ico details-heart--1" viewBox="0 0 32 30">
+          <use href="#i-heart" />
+        </svg>
+        <svg class="floating-heart ico details-heart--2" viewBox="0 0 32 30">
+          <use href="#i-heart" />
+        </svg>
+      </div>
+      <div class="container narrow">
+        <header class="section-head reveal">
+          <p class="script-label"><span class="chapter-no">10</span> one last little step</p>
+          <h2 class="section-title" id="detailsTitle">Send Your <span class="accent">Details</span> <svg
+              class="title-ico title-ico--heart" viewBox="0 0 32 30" aria-hidden="true">
+              <use href="#i-heart" />
+            </svg></h2>
+          <p class="section-lead">Write your phone number and bank type, then tap the button. WhatsApp opens with your
+            message ready &mdash; just press send there.</p>
+        </header>
+        <div class="details-card reveal" style="--d:.06s">
+          <form class="details-form" id="detailsForm" novalidate>
+            <div class="details-field">
+              <label class="details-label" for="detailNumber">Phone Number</label>
+              <input class="details-input" id="detailNumber" name="number" type="tel" inputmode="tel" autocomplete="tel"
+                placeholder="03XX XXXXXXX" maxlength="20" required>
+            </div>
+            <div class="details-field">
+              <label class="details-label" for="detailBank">Bank Type</label>
+              <select class="details-input details-select" id="detailBank" name="bank" required>
+                <option value="" selected>Select bank type</option>
+                <optgroup label="Mobile Wallets">
+                  <option value="Easypaisa">Easypaisa</option>
+                  <option value="JazzCash">JazzCash</option>
+                  <option value="UPaisa">UPaisa</option>
+                </optgroup>
+                <optgroup label="Banks">
+                  <option value="HBL">HBL</option>
+                  <option value="UBL">UBL</option>
+                  <option value="Meezan Bank">Meezan Bank</option>
+                  <option value="Bank Alfalah">Bank Alfalah</option>
+                  <option value="Other Bank">Other Bank</option>
+                </optgroup>
+              </select>
+            </div>
+            <button class="btn btn--primary details-send" id="detailsSend" type="submit">
+              <svg class="details-send__ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z" />
+              </svg>
+              <span>Send on WhatsApp</span>
+            </button>
+            <p class="details-status" id="detailsStatus" role="status" aria-live="polite">Your message opens in
+              WhatsApp. Press send there to deliver it.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ FINALE ============ -->
     <section class="finale section section--scallop" id="celebration" aria-labelledby="finaleTitle">
       <div class="finale-decor" aria-hidden="true">
@@ -18093,6 +19019,9 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
       recipientName: "Qurat ul Ain",
       senderName: "Ali Malik",
       relationship: "Sister",
+
+      // WhatsApp number that receives the phone number + bank type from the details section
+      whatsappNumber: "923054496134",
 
       // Little handwritten note in the hero section
       birthdayMessage: "Happy Birthday Apii. Allah Pak apko hamesha khush rakhen, har gham se bachayen aur har khushi naseeb farmayen. 🤲🏻💗",
@@ -18529,7 +19458,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         const ctx = canvas.getContext("2d");
         if (!ctx) return { burst() { }, rain() { } };
 
-        const colors = ["#FF8FB5", "#F58FB5", "#FFD6E7", "#FFC2D9", "#E8D9FF", "#FFF0B8", "#FFFFFF", "#C85C88", "#FFB3CB"];
+        const colors = ["#FF8FB8", "#F58FB5", "#E9C27C", "#F9E6BD", "#FFC2DA", "#C9A8F8", "#FFFFFF", "#C9964A", "#FFB3CB"];
         const MAX = window.innerWidth < 480 ? 210 : 280;
         let particles = [];
         let raf = 0;
@@ -19930,10 +20859,10 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           ctx.clearRect(0, 0, cssW, cssH);
 
           const g = ctx.createLinearGradient(0, 0, cssW, cssH);
-          g.addColorStop(0, "#F6A9C8");
-          g.addColorStop(.4, "#DB8EB9");
-          g.addColorStop(.72, "#B99AE6");
-          g.addColorStop(1, "#F5BFA8");
+          g.addColorStop(0, "#3d1f5c");
+          g.addColorStop(.4, "#7b3a6e");
+          g.addColorStop(.72, "#c08a52");
+          g.addColorStop(1, "#eccb8e");
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, cssW, cssH);
 
@@ -19977,7 +20906,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.save();
-          ctx.shadowColor = "rgba(110, 36, 76, .35)";
+          ctx.shadowColor = "rgba(8, 4, 14, .55)";
           ctx.shadowBlur = 12;
           ctx.shadowOffsetY = 2;
           ctx.fillStyle = "#FFFFFF";
@@ -20309,6 +21238,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         { id: "jar", no: "07", label: "The Sweet Notes", title: "A Jar of Sweet Notes", tx: "zoomout" },
         { id: "wishes", no: "08", label: "The Wish Wall", title: "Birthday Wish Wall", tx: "curtain" },
         { id: "scratch", no: "09", label: "The Scratch Card", title: "Scratch & Smile", tx: "slide" },
+        { id: "details", no: "10", label: "Your Details", title: "Send Your Details on WhatsApp", tx: "rise" },
         { id: "celebration", no: "♥", label: "The Finale", title: "Happy Birthday, " + birthdayConfig.recipientName + "!", tx: "finale" }
       ];
       const STORY_MS = 820;
@@ -20413,18 +21343,13 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           '<button class="story-more" id="storyMore" type="button" aria-label="Scroll for more in this scene">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           '</button>' +
-          '<div class="story-tip is-hidden" id="storyTip" aria-hidden="true"><span aria-hidden="true">&#8596;</span> Swipe or tap the arrows</div>' +
+          '<div class="story-tip is-hidden" id="storyTip" aria-hidden="true"><span aria-hidden="true">&#8596;</span> Swipe or tap a dot to move</div>' +
           '<nav class="story-nav" aria-label="Birthday story navigation">' +
           '<button class="story-btn story-btn--prev" id="storyPrev" type="button" aria-label="Previous scene" title="Previous (←)">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           '<span class="story-btn__label">Back</span>' +
           '</button>' +
           '<div class="story-dots" id="storyDots" role="tablist" aria-label="Scenes"></div>' +
-          '<button class="story-btn story-btn--next" id="storyNext" type="button" aria-label="Next scene" title="Next (→)">' +
-          '<span class="story-btn__label" id="storyNextLabel">Next</span>' +
-          '<svg class="story-ico-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '<svg class="story-ico-restart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '</button>' +
           '</nav>' +
           '<div class="story-sheet" id="storySheet" role="dialog" aria-modal="true" aria-labelledby="storySheetTitle" hidden>' +
           '<div class="story-sheet__backdrop" data-story-close></div>' +
@@ -20476,8 +21401,6 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         storyUI.more = $("#storyMore");
         storyUI.tip = $("#storyTip");
         storyUI.prev = $("#storyPrev");
-        storyUI.next = $("#storyNext");
-        storyUI.nextLabel = $("#storyNextLabel");
         storyUI.dots = $("#storyDots");
         storyUI.sheet = $("#storySheet");
         storyUI.sheetClose = $("#storySheetClose");
@@ -20517,10 +21440,6 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
 
         /* ---- controls ---- */
         storyUI.prev.addEventListener("click", function () { requestScene(storyDesired - 1, true, true); });
-        storyUI.next.addEventListener("click", function () {
-          if (storyDesired >= STORY.length - 1) requestScene(0, true, true);
-          else requestScene(storyDesired + 1, true, true);
-        });
         storyUI.dots.addEventListener("click", function (e) {
           const b = e.target.closest ? e.target.closest(".story-dot") : null;
           if (!b) return;
@@ -20932,13 +21851,6 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         }
         if (storyUI.progress) storyUI.progress.style.transform = "scaleX(" + ((i + 1) / STORY.length).toFixed(4) + ")";
         if (storyUI.prev) storyUI.prev.disabled = i === 0;
-        const last = i === STORY.length - 1;
-        if (storyUI.next) {
-          storyUI.next.classList.toggle("is-restart", last);
-          storyUI.next.setAttribute("aria-label", last ? "Start over from the first scene" : "Next scene: " + STORY[i + 1].label);
-          storyUI.next.title = last ? "Start over (→)" : "Next (→)";
-        }
-        if (storyUI.nextLabel) storyUI.nextLabel.textContent = last ? "Again" : "Next";
         if (storyUI.dots) {
           $$(".story-dot", storyUI.dots).forEach(function (b, k) {
             b.setAttribute("aria-selected", k === i ? "true" : "false");
@@ -21636,6 +22548,80 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
       }
 
       /* ---------------------------------------------------------------
+         YOUR DETAILS -> WHATSAPP
+         - the visitor writes a phone number and picks a bank type
+         - WhatsApp opens with the message ready; the visitor taps send
+      --------------------------------------------------------------- */
+      function detailsWaUrl() {
+        const numEl = $("#detailNumber");
+        const bankEl = $("#detailBank");
+        const number = numEl ? numEl.value.replace(/\s+/g, " ").trim() : "";
+        const bank = bankEl ? bankEl.value.trim() : "";
+        const wa = String(birthdayConfig.whatsappNumber || "923054496134").replace(/\D/g, "");
+        const lines = [
+          "Assalam o Alaikum " + (birthdayConfig.senderName || "Ali") + "!",
+          "Phone number: " + (number || "-"),
+          "Bank type: " + (bank || "-"),
+          "- sent from the birthday website"
+        ];
+        return "https://wa.me/" + wa + "?text=" + encodeURIComponent(lines.join("\n"));
+      }
+
+      function initDetails() {
+        const form = $("#detailsForm");
+        const numEl = $("#detailNumber");
+        const bankEl = $("#detailBank");
+        const status = $("#detailsStatus");
+        if (!form || !numEl || !bankEl) return;
+        const defaultMsg = "Your message opens in WhatsApp. Press send there to deliver it.";
+        const clearError = function (el) {
+          if (el) { el.classList.remove("is-invalid"); el.removeAttribute("aria-invalid"); }
+          if (status) { status.textContent = defaultMsg; status.classList.remove("is-error"); }
+        };
+        const showError = function (msg, el) {
+          if (status) { status.textContent = msg; status.classList.add("is-error"); }
+          if (el) {
+            el.classList.add("is-invalid");
+            el.setAttribute("aria-invalid", "true");
+            try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+          }
+        };
+        [numEl, bankEl].forEach(function (el) {
+          el.addEventListener("input", function () { clearError(el); });
+          el.addEventListener("change", function () { clearError(el); });
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const digits = numEl.value.replace(/\D/g, "");
+          if (digits.length < 10 || digits.length > 15) {
+            showError("Please write a correct phone number (10 to 15 digits).", numEl);
+            return;
+          }
+          if (!bankEl.value) {
+            showError("Please select your bank type.", bankEl);
+            return;
+          }
+          numEl.classList.remove("is-invalid");
+          numEl.removeAttribute("aria-invalid");
+          bankEl.classList.remove("is-invalid");
+          bankEl.removeAttribute("aria-invalid");
+          if (status) {
+            status.textContent = "Opening WhatsApp\u2026 tap send in the chat to deliver your details.";
+            status.classList.remove("is-error");
+          }
+          const url = detailsWaUrl();
+          let win = null;
+          try { win = window.open(url, "_blank"); } catch (err) { win = null; }
+          if (win) {
+            try { win.opener = null; } catch (err) { }
+          } else {
+            window.location.href = url;
+          }
+          chime([659.25, 880], true);
+        });
+      }
+
+      /* ---------------------------------------------------------------
          START
       --------------------------------------------------------------- */
       applyConfig();
@@ -21654,6 +22640,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
       initBalloons();
       initJar();
       initScratch();
+      initDetails();
       initWishCard();
       initScrollUI();
       initReveals();
