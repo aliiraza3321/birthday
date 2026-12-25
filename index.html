@@ -16859,31 +16859,89 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
     html.story.plain-page #scrapbook .scrapbook-board .scrap-card--f .scrap-caption { font-size: clamp(1.4rem, 1.6vw, 1.72rem) }
   }
 
-  /* ---------- 3. reasons: big flip cards, clear text ---------- */
+  /* ---------- 3. reasons: neat flip cards, stylish text that always fits fully ---------- */
   html.story.plain-page #reasons .reasons-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(.8rem, 3vw, 1.15rem);
-    max-width: 920px
+    max-width: 920px;
+    align-items: stretch
   }
-  html.story.plain-page #reasons .reason-card { min-height: clamp(166px, 46vw, 198px); border-radius: clamp(20px, 5vw, 26px) }
-  html.story.plain-page #reasons .reason-face { padding: clamp(.9rem, 3.6vw, 1.15rem); gap: .42rem }
+  html.story.plain-page #reasons .reason-card { min-height: clamp(160px, 44vw, 190px); border-radius: clamp(20px, 5vw, 26px) }
+  /* both faces sit in one grid cell, so an open card grows to fit its words and no line is cut */
+  html.story.plain-page #reasons .reason-inner {
+    position: relative;
+    inset: auto;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit
+  }
+  html.story.plain-page #reasons .reason-face {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    border-radius: inherit;
+    padding: clamp(.9rem, 3.6vw, 1.15rem);
+    gap: .42rem
+  }
   html.story.plain-page #reasons .reason-face--front::after { inset: 8px; border-radius: calc(clamp(20px, 5vw, 26px) - 7px) }
+  html.story.plain-page #reasons .reason-face--back {
+    padding: clamp(1rem, 3.8vw, 1.25rem) clamp(.85rem, 3.4vw, 1.15rem) clamp(.95rem, 3.6vw, 1.15rem);
+    gap: .36rem;
+    background:
+      radial-gradient(circle at 16% 10%, rgba(255, 255, 255, .95) 0, rgba(255, 255, 255, 0) 42%),
+      radial-gradient(circle at 86% 92%, color-mix(in srgb, var(--ra) 16%, transparent) 0%, transparent 46%),
+      linear-gradient(155deg, #FFFEFC 0%, var(--rc1) 52%, var(--rc2) 100%)
+  }
+  html.story.plain-page #reasons .reason-face--back::before {
+    content: "\201C";
+    position: absolute;
+    left: 10px;
+    top: 2px;
+    font-family: var(--f-serif);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 8vw, 2.9rem);
+    line-height: 1;
+    color: var(--ra);
+    opacity: .2;
+    pointer-events: none
+  }
+  html.story.plain-page #reasons .reason-face--back::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: calc(clamp(20px, 5vw, 26px) - 7px);
+    border: 1.5px dashed color-mix(in srgb, var(--ra) 30%, transparent);
+    pointer-events: none
+  }
   html.story.plain-page #reasons .reason-no { left: 12px; top: 11px; min-width: 27px; height: 26px; font-size: .64rem }
   html.story.plain-page #reasons .reason-ico { width: 46px; height: 46px }
   html.story.plain-page #reasons .reason-ico .ico { width: 24px; height: 24px }
   html.story.plain-page #reasons .reason-tap { font-size: clamp(1.08rem, 4.2vw, 1.26rem) }
-  html.story.plain-page #reasons .reason-back-ico { width: 22px; height: 22px }
+  html.story.plain-page #reasons .reason-back-ico { width: 18px; height: 18px; flex: none; opacity: .9 }
   html.story.plain-page #reasons .reason-text {
-    font-size: clamp(.98rem, 3.8vw, 1.06rem);
-    line-height: 1.48;
-    font-weight: 600;
-    color: #44203A
+    position: relative;
+    z-index: 1;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(.86rem, 3.35vw, .96rem);
+    line-height: 1.42;
+    letter-spacing: -.003em;
+    color: #46203A;
+    text-wrap: balance;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .55)
+  }
+  @media (max-width: 359px) {
+    html.story.plain-page #reasons .reason-card { min-height: 150px }
+    html.story.plain-page #reasons .reason-text { font-size: .8rem; line-height: 1.38 }
+    html.story.plain-page #reasons .reason-back-ico { display: none }
   }
   @media (min-width: 760px) {
     html.story.plain-page #reasons .reasons-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; max-width: 1000px }
-    html.story.plain-page #reasons .reason-card { min-height: clamp(176px, 24vw, 214px) }
+    html.story.plain-page #reasons .reason-card { min-height: clamp(168px, 22vw, 196px) }
     html.story.plain-page #reasons .reason-tap { font-size: 1.2rem }
-    html.story.plain-page #reasons .reason-text { font-size: 1.02rem }
+    html.story.plain-page #reasons .reason-text { font-size: .98rem; line-height: 1.45 }
   }
 
   /* ---------- 4. wish wall: soft pink notes with bigger writing ---------- */
