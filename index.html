@@ -16654,6 +16654,15 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
   .details-heart--1 { left: 14%; bottom: 22%; width: 24px; height: 24px; --fc: var(--rose) }
   .details-heart--2 { right: 15%; top: 22%; width: 18px; height: 18px; --fc: #F3B85E }
 
+  /* ---------- 0b. short, tight gaps between the chapters ---------- */
+  html.story.plain-page.story-flow .story-scene {
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    padding-top: clamp(.9rem, 3.2vw, 1.6rem) !important;
+    padding-bottom: clamp(1.1rem, 4vw, 2rem) !important
+  }
+  html.story.plain-page.story-flow .story-scene:first-of-type { padding-top: clamp(1rem, 3.6vw, 1.8rem) !important }
+
   /* ---------- 1. roomy, readable chapter headers on the scroll page ---------- */
   html.story.plain-page .story-scene { color: var(--ink) }
   html.story.plain-page .story-scene .section-head { margin-bottom: clamp(1.5rem, 4.6vw, 2.5rem) }
