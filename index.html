@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+iii<!DOCTYPE html>
 <html lang="en" class="is-locked">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0613">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#FFE7F0">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="A little birthday surprise, made with lots of love.">
   <title>Happy Birthday! 💗</title>
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140b21'/%3E%3Cpath d='M32 52C29 49 12 38 12 24.5 12 17.6 17.4 12 24 12c3.6 0 6.6 1.8 8 4.4C33.4 13.8 36.4 12 40 12c6.6 0 12 5.6 12 12.5C52 38 35 49 32 52Z' fill='%23e9c27c'/%3E%3C/svg%3E">
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFE7F0'/%3E%3Cpath d='M32 52C29 49 12 38 12 24.5 12 17.6 17.4 12 24 12c3.6 0 6.6 1.8 8 4.4C33.4 13.8 36.4 12 40 12c6.6 0 12 5.6 12 12.5C52 38 35 49 32 52Z' fill='%23C85C88'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <style>
     @font-face {
@@ -16564,869 +16564,6 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
   }
 
   /* ==========================================================================
-     STORY MODE V5 — NOIR ROYALE
-     Premium dark-gold redesign: velvet night backdrop, animated aurora,
-     champagne-gold type, glass cards and a new details -> WhatsApp chapter.
-     ========================================================================== */
-  :root {
-    --n-ink: #0b0613;
-    --n-ink2: #140b21;
-    --n-plum: #24133a;
-    --n-glass: rgba(28, 16, 46, .66);
-    --n-glass2: rgba(15, 8, 27, .84);
-    --n-gold: #e9c27c;
-    --n-gold2: #f9e6bd;
-    --n-gold3: #c9964a;
-    --n-rose: #ff8fb8;
-    --n-rose2: #ffc2da;
-    --n-ivory: #fbf1f6;
-    --n-soft: #d3bfd1;
-    --n-dim: #a892ae;
-    --n-line: rgba(233, 194, 124, .3);
-    --n-line2: rgba(233, 194, 124, .16);
-    --n-shadow: 0 30px 64px -32px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14);
-    --n-goldgrad: linear-gradient(120deg, #f9e6bd 0%, #e9c27c 28%, #fff4da 50%, #e9c27c 72%, #f9e6bd 100%);
-  }
-
-  @keyframes v5Aurora {
-    0% { transform: translate3d(-2%, -1%, 0) scale(1) }
-    50% { transform: translate3d(2.5%, 2%, 0) scale(1.08) }
-    100% { transform: translate3d(-1.5%, 2.5%, 0) scale(1.04) }
-  }
-
-  @keyframes v5Shimmer {
-    0% { background-position: 0% 50% }
-    100% { background-position: 220% 50% }
-  }
-
-  @keyframes v5Drift {
-    0% { transform: translate3d(0, 0, 0) scale(1) }
-    100% { transform: translate3d(4%, -3%, 0) scale(1.1) }
-  }
-
-  @keyframes v5Glow {
-    0%, 100% { opacity: .55 }
-    50% { opacity: 1 }
-  }
-
-  @keyframes v5CardIn {
-    0% { opacity: 0; transform: translateY(26px) scale(.97) }
-    100% { opacity: 1; transform: none }
-  }
-
-  html { color-scheme: dark }
-  html, body { background: #0b0613 }
-  body { color: var(--n-ivory) }
-  ::selection { background: rgba(233, 194, 124, .4); color: #fff8ec }
-
-  html.story .story-scene {
-    color: var(--n-ivory);
-    scrollbar-color: rgba(233, 194, 124, .35) transparent
-  }
-  html.story .story-scene::-webkit-scrollbar-thumb { background: rgba(233, 194, 124, .32) }
-  html.story .story-scene::before,
-  html.story .story-scene::after { display: none !important }
-  html.story .story-scene,
-  html.story .story-scene.section,
-  html.story .hero.story-scene,
-  html.story .finale.story-scene { background: transparent !important }
-
-  /* ---------- 1. night sky + living aurora behind every slide ---------- */
-  html.story #main {
-    background:
-      radial-gradient(90% 70% at 50% 0%, #1d0f31 0%, rgba(29, 15, 49, 0) 62%),
-      radial-gradient(80% 70% at 50% 100%, #1a0c2a 0%, rgba(26, 12, 42, 0) 60%),
-      #0b0613
-  }
-  html.story #main::before {
-    content: "";
-    position: absolute;
-    inset: -18%;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(36% 32% at 18% 22%, rgba(255, 104, 168, .34) 0%, rgba(255, 104, 168, 0) 70%),
-      radial-gradient(34% 30% at 82% 16%, rgba(233, 194, 124, .26) 0%, rgba(233, 194, 124, 0) 70%),
-      radial-gradient(40% 38% at 76% 84%, rgba(124, 92, 255, .3) 0%, rgba(124, 92, 255, 0) 72%),
-      radial-gradient(32% 30% at 18% 82%, rgba(255, 130, 92, .16) 0%, rgba(255, 130, 92, 0) 70%);
-    filter: blur(12px);
-    animation: v5Aurora 26s ease-in-out infinite alternate
-  }
-  html.story #main::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: radial-gradient(rgba(255, 240, 214, .6) 1px, transparent 1.5px);
-    background-size: 36px 36px;
-    opacity: .38;
-    -webkit-mask-image: radial-gradient(76% 66% at 50% 40%, #000 12%, transparent 82%);
-    mask-image: radial-gradient(76% 66% at 50% 40%, #000 12%, transparent 82%)
-  }
-  html.story .story-scene > .container,
-  html.story .story-scene > .finale-inner { position: relative; z-index: 2 }
-
-  html.story .story-aura { opacity: .9 }
-  html.story .story-aura i:nth-child(1) {
-    background: radial-gradient(circle, rgba(255, 110, 172, .26) 0%, rgba(0, 0, 0, 0) 62%);
-    animation: v5Drift 20s ease-in-out infinite alternate
-  }
-  html.story .story-aura i:nth-child(2) {
-    background: radial-gradient(circle, rgba(233, 194, 124, .2) 0%, rgba(0, 0, 0, 0) 62%);
-    animation: v5Drift 25s ease-in-out infinite alternate-reverse
-  }
-  html.story .story-aura i:nth-child(3) {
-    background: radial-gradient(circle, rgba(140, 104, 255, .22) 0%, rgba(0, 0, 0, 0) 64%);
-    animation: v5Drift 22s ease-in-out infinite alternate
-  }
-  html.story .story-scene > [class$="-decor"] { opacity: .5 }
-
-  /* ---------- 2. chapter typography ---------- */
-  .section-title,
-  html.story .story-scene .section-title {
-    color: var(--n-ivory);
-    text-shadow: 0 14px 44px rgba(0, 0, 0, .6)
-  }
-  .section-title .accent,
-  html.story .story-scene .section-title .accent,
-  .finale-title .ft-name {
-    background-image: var(--n-goldgrad);
-    background-size: 220% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none !important;
-    animation: v5Shimmer 7s linear infinite
-  }
-  .script-label,
-  html.story .story-scene .script-label {
-    color: var(--n-rose2);
-    text-shadow: 0 2px 18px rgba(255, 120, 170, .38)
-  }
-  .chapter-no,
-  html.story .story-scene .chapter-no {
-    background: rgba(233, 194, 124, .12);
-    color: var(--n-gold2);
-    border: 1px solid var(--n-line);
-    box-shadow: 0 0 20px -6px rgba(233, 194, 124, .55), inset 0 1px 0 rgba(255, 244, 220, .2)
-  }
-  .section-lead,
-  html.story .story-scene .section-lead { color: var(--n-soft); text-shadow: none }
-  .section-head::after { background: linear-gradient(90deg, transparent, var(--n-gold), transparent) !important; box-shadow: 0 0 18px rgba(233, 194, 124, .45) }
-  .title-ico,
-  .section-head .title-ico { color: var(--n-gold) !important; fill: currentColor }
-
-  /* ---------- 3. buttons ---------- */
-  .btn--primary {
-    color: #2a1326;
-    background: linear-gradient(135deg, #fff0cf 0%, #e9c27c 46%, #c9964a 100%);
-    box-shadow: 0 18px 34px -14px rgba(233, 194, 124, .55), 0 4px 0 #8f6a35, inset 0 1px 0 rgba(255, 255, 255, .65);
-    text-shadow: none
-  }
-  .btn--primary:hover {
-    box-shadow: 0 22px 40px -14px rgba(233, 194, 124, .7), 0 5px 0 #8f6a35, inset 0 1px 0 rgba(255, 255, 255, .7)
-  }
-  .btn--primary:active { box-shadow: 0 8px 18px -10px rgba(233, 194, 124, .6), 0 1px 0 #8f6a35 }
-  .btn--cream {
-    background: linear-gradient(180deg, rgba(44, 26, 68, .9) 0%, rgba(20, 11, 36, .94) 100%);
-    color: var(--n-gold2);
-    border: 1px solid var(--n-line);
-    box-shadow: 0 18px 36px -16px rgba(0, 0, 0, .85), 0 4px 0 rgba(112, 82, 40, .7), inset 0 1px 0 rgba(255, 244, 220, .16)
-  }
-  .btn--cream:active { box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .8), 0 1px 0 rgba(112, 82, 40, .7) }
-  .btn--primary:focus-visible,
-  .btn--cream:focus-visible {
-    outline: 3px solid var(--n-gold);
-    outline-offset: 4px;
-    box-shadow: 0 0 0 7px rgba(233, 194, 124, .18), 0 16px 28px -12px rgba(0, 0, 0, .6)
-  }
-  .btn::before { background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, .5) 46%, transparent 62%) }
-
-  /* little heart buttons */
-  .love-heart {
-    background: radial-gradient(circle at 35% 25%, #ffc0da, #f06a9d 62%, #c73d74) !important;
-    color: #fff !important;
-    border-color: rgba(255, 224, 236, .6) !important;
-    box-shadow: 0 12px 24px -10px rgba(240, 106, 157, .7), inset 0 1px 0 rgba(255, 255, 255, .5) !important
-  }
-
-  /* ---------- 4. opening gate ---------- */
-  .gate {
-    background:
-      radial-gradient(60% 46% at 50% 18%, rgba(255, 110, 170, .22) 0%, rgba(255, 110, 170, 0) 68%),
-      radial-gradient(52% 42% at 84% 78%, rgba(233, 194, 124, .18) 0%, rgba(233, 194, 124, 0) 70%),
-      radial-gradient(56% 46% at 12% 84%, rgba(124, 92, 255, .22) 0%, rgba(124, 92, 255, 0) 70%),
-      linear-gradient(165deg, #100819 0%, #150b24 44%, #0b0613 100%) !important;
-    animation: none
-  }
-  .gate::before {
-    background: radial-gradient(rgba(255, 240, 214, .55) 1.5px, transparent 2px) 0 0/32px 32px;
-    opacity: .35;
-    -webkit-mask-image: radial-gradient(70% 60% at 50% 42%, #000 10%, transparent 80%);
-    mask-image: radial-gradient(70% 60% at 50% 42%, #000 10%, transparent 80%)
-  }
-  .gate-blob {
-    width: 70vw; height: 70vw; max-width: 680px; max-height: 680px; border-radius: 50%;
-    filter: blur(20px)
-  }
-  .gate-blob--1 { background: radial-gradient(circle, rgba(255, 110, 170, .34) 0%, rgba(255, 110, 170, 0) 68%) }
-  .gate-blob--2 { background: radial-gradient(circle, rgba(124, 92, 255, .3) 0%, rgba(124, 92, 255, 0) 70%) }
-  .gate-blob--3 { background: radial-gradient(circle, rgba(233, 194, 124, .26) 0%, rgba(233, 194, 124, 0) 70%) }
-  .gate-eyebrow,
-  .gate-eyebrow { color: var(--n-gold2) !important; background: rgba(24, 13, 40, .6) !important; border: 1px solid var(--n-line) !important; box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 244, 220, .16) !important }
-  .gate-eyebrow .ico { color: var(--n-gold) }
-  .gate-title { color: var(--n-ivory) }
-  .gate-hi {
-    background: var(--n-goldgrad);
-    background-size: 220% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none !important;
-    filter: drop-shadow(0 10px 28px rgba(233, 194, 124, .35));
-    animation: v5Shimmer 8s linear infinite
-  }
-  .gate-line { background: linear-gradient(180deg, #fffaf3 0%, #efdcea 55%, #c9a9c0 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none }
-  .gate-sub { color: var(--n-soft) }
-  .gate-note { color: var(--n-gold2); opacity: .9 }
-  .gate-continue {
-    background: rgba(22, 12, 38, .72) !important;
-    border: 1px solid var(--n-line) !important;
-    color: var(--n-ivory) !important;
-    box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14)
-  }
-  .gate-continue b, .gate-continue__no { color: var(--n-gold2) }
-  .gate-teddy, .gate-kitty { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45)) }
-
-  /* ---------- 5. HUD: chip, autoplay, dock, chapter sheet ---------- */
-  .story-progress { background: rgba(233, 194, 124, .1); height: 3px }
-  .story-progress span { background: linear-gradient(90deg, #ff8fb8, #e9c27c 55%, #fff0cf); box-shadow: 0 0 14px rgba(233, 194, 124, .8) }
-  .story-chip,
-  .story-auto,
-  .story-nav,
-  .story-more,
-  .story-tip {
-    background: rgba(20, 11, 36, .74) !important;
-    border: 1px solid var(--n-line) !important;
-    color: var(--n-ivory) !important;
-    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    backdrop-filter: blur(16px) !important
-  }
-  .story-chip:hover, .story-auto:hover { background: rgba(34, 20, 56, .86) !important }
-  .story-chip__no { color: var(--n-gold) }
-  .story-chip__count { background: rgba(233, 194, 124, .14); color: var(--n-gold2); border: 1px solid var(--n-line2) }
-  .story-chip__ico { color: var(--n-gold) }
-  .story-auto { color: var(--n-gold2) !important }
-  .story-auto.is-on { background: linear-gradient(140deg, #f9e6bd, #e9c27c 50%, #c9964a) !important; color: #2a1326 !important; border-color: rgba(255, 244, 220, .6) !important }
-  .story-auto__ring .story-auto__bar { stroke: #2a1326 }
-  .story-more { color: var(--n-gold) !important }
-  .story-nav { background: rgba(18, 10, 32, .78) !important }
-  .story-btn { color: var(--n-gold2) }
-  .story-btn:hover:not(:disabled) { background: rgba(233, 194, 124, .14) }
-  .story-dot__core { background: rgba(233, 194, 124, .32) }
-  .story-dot[aria-selected="true"] .story-dot__core { background: linear-gradient(135deg, #fff0cf, #e9c27c 55%, #ff8fb8); box-shadow: 0 0 0 3px rgba(233, 194, 124, .18), 0 0 16px rgba(233, 194, 124, .75) }
-  .story-dot:hover .story-dot__core { background: rgba(233, 194, 124, .6) }
-  .story-dot[aria-selected="true"]:hover .story-dot__core { background: linear-gradient(135deg, #fff0cf, #e9c27c 55%, #ff8fb8) }
-  .story-tip { color: var(--n-soft) !important }
-  .story-sheet__backdrop { background: radial-gradient(circle at 50% 40%, rgba(26, 14, 46, .72), rgba(6, 3, 12, .9)) !important }
-  .story-sheet__card {
-    background: linear-gradient(165deg, #241338 0%, #170c28 58%, #100820 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  .story-sheet__eyebrow { color: var(--n-gold) !important }
-  .story-sheet__title { color: var(--n-ivory) !important }
-  .story-sheet__close { background: rgba(34, 20, 56, .85) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important; box-shadow: none !important }
-  .story-jump { background: rgba(24, 13, 40, .55) !important; border: 1px solid var(--n-line2) !important; color: var(--n-ivory) !important }
-  .story-jump:hover { background: rgba(233, 194, 124, .1) !important; border-color: var(--n-line) !important }
-  .story-jump__no { background: rgba(233, 194, 124, .14) !important; color: var(--n-gold2) !important; box-shadow: inset 0 0 0 1px var(--n-line2) !important }
-  .story-jump.is-visited .story-jump__no { background: linear-gradient(135deg, #f9e6bd, #e9c27c) !important; color: #2a1326 !important; box-shadow: 0 0 14px rgba(233, 194, 124, .5) !important }
-  .story-jump__txt strong { color: var(--n-ivory) }
-  .story-jump__txt small { color: var(--n-soft) !important }
-  .story-jump__ico { color: var(--n-gold) }
-  .story-jump[aria-current="true"] { background: rgba(233, 194, 124, .14) !important; border-color: var(--n-line) !important; box-shadow: inset 0 0 0 1px var(--n-line2) }
-  .story-mark { -webkit-text-stroke: 1.5px rgba(233, 194, 124, .17) !important; color: transparent !important }
-
-  html.story .story-petal--heart { color: rgba(255, 143, 184, .8) }
-  html.story .story-petal--sparkle { color: rgba(233, 194, 124, .85) }
-  html.story .story-petal--petal { color: rgba(255, 205, 220, .7) }
-
-  .music-btn {
-    background: linear-gradient(145deg, #fff0cf 0%, #e9c27c 48%, #c08a45 100%) !important;
-    border-color: rgba(255, 244, 220, .7) !important;
-    box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .8), 0 0 0 5px rgba(233, 194, 124, .14), inset 0 2px 0 rgba(255, 255, 255, .5) !important
-  }
-  .music-eq i { background: #2a1326 !important }
-  .music-badge { background: rgba(24, 13, 40, .9) !important; color: var(--n-gold2) !important }
-  .music-hint {
-    background: rgba(20, 11, 36, .84) !important;
-    border: 1px solid var(--n-line) !important;
-    color: var(--n-ivory) !important;
-    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .9) !important
-  }
-  .music-btn::after { border-color: rgba(233, 194, 124, .55) !important }
-  .toast {
-    background: rgba(17, 9, 30, .95) !important;
-    border: 1px solid var(--n-line) !important;
-    color: var(--n-ivory) !important;
-    box-shadow: 0 18px 38px -16px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  .skip-link { background: var(--n-gold); color: #2a1326 !important }
-
-  /* ---------- 6. home / welcome ---------- */
-  .hero-pill,
-  html.story #home .hero-pill {
-    background: rgba(22, 12, 38, .66) !important;
-    border: 1px solid var(--n-line) !important;
-    color: var(--n-gold2) !important;
-    box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  .hero-pill .ico { color: var(--n-gold) }
-  .hero-title .ht-line--one {
-    background: linear-gradient(180deg, #fff7e8 0%, #f4dcae 52%, #d6a860 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 14px 36px rgba(233, 194, 124, .28))
-  }
-  .hero-title .ht-line--two {
-    background: linear-gradient(180deg, #ffe0ee 0%, #ff9cc6 52%, #e56a9c 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 14px 36px rgba(255, 120, 170, .32))
-  }
-  .ht-bang { color: inherit; -webkit-text-fill-color: inherit }
-  .hero-dear { color: var(--n-soft) }
-  .hero-dear .script-name {
-    background: var(--n-goldgrad);
-    background-size: 220% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent;
-    animation: v5Shimmer 8s linear infinite
-  }
-  .hero-dear .ico { color: var(--n-rose) }
-  .hero-desc { color: var(--n-soft) !important }
-  .hero-badge,
-  html.story #home .hero-badge {
-    background: rgba(20, 11, 36, .8) !important;
-    border: 1px solid var(--n-line) !important;
-    color: var(--n-gold2) !important;
-    box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  .hero-badge .ico { color: var(--n-rose) }
-  .hero-stage__halo { background: radial-gradient(circle, rgba(233, 194, 124, .32) 0%, rgba(255, 120, 170, .16) 40%, rgba(255, 255, 255, 0) 68%) !important }
-  .hero-stage__ring { border-color: rgba(233, 194, 124, .35) !important }
-  .hero-stage__dots {
-    background-image: radial-gradient(rgba(233, 194, 124, .5) 1.5px, transparent 2px) !important;
-    opacity: .7
-  }
-  .hero-stage::before { background: radial-gradient(circle, rgba(255, 220, 170, .14) 0%, rgba(255, 220, 170, 0) 66%) !important }
-  .hero-note,
-  html.story #home .hero-note {
-    background: linear-gradient(160deg, rgba(42, 24, 66, .86) 0%, rgba(17, 9, 30, .92) 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 26px 48px -26px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 44px -22px rgba(233, 194, 124, .35) !important
-  }
-  .hero-note .tape { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important; opacity: .85 }
-  .hero-note__text { color: var(--n-ivory) !important }
-  .hero-note__sign { color: var(--n-gold) !important }
-  .scroll-cue { color: var(--n-gold2) !important }
-  .scroll-cue__arrow { background: rgba(233, 194, 124, .14) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important }
-  .hero .floating-heart { color: var(--n-rose) }
-
-  /* ---------- 7. cake ---------- */
-  .wish-arch,
-  html.story #wish .wish-arch {
-    background: linear-gradient(180deg, rgba(48, 28, 76, .82) 0%, rgba(18, 10, 32, .9) 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 36px 74px -36px rgba(0, 0, 0, .95), 0 0 70px -18px rgba(233, 194, 124, .32), inset 0 1px 0 rgba(255, 244, 220, .18) !important;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px)
-  }
-  .wish-arch::before, .wish-arch::after { border-color: rgba(233, 194, 124, .26) !important }
-  .wish-halo { background: radial-gradient(circle, rgba(255, 224, 170, .26) 0%, rgba(255, 120, 170, .16) 38%, rgba(255, 255, 255, 0) 66%) !important }
-  .wish-hint { background: rgba(18, 10, 32, .7) !important; border: 1px solid var(--n-line2) !important; color: var(--n-soft) !important; box-shadow: none !important }
-  .wish-result { color: var(--n-gold2) !important; text-shadow: 0 0 26px rgba(233, 194, 124, .55) !important }
-  .wish-relight-note { color: var(--n-dim) !important }
-  .wish-star, .wish-spark { color: var(--n-gold) !important; fill: currentColor }
-
-  /* ---------- 8. scrapbook: polaroid prints on velvet ---------- */
-  html.story #scrapbook .scrapbook-board {
-    background: linear-gradient(160deg, rgba(40, 24, 64, .8) 0%, rgba(16, 9, 28, .88) 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 36px 74px -36px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 70px -24px rgba(233, 194, 124, .28) !important;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px)
-  }
-  html.story #scrapbook .scrapbook-board::before { border-color: var(--n-line2) !important }
-  html.story #scrapbook .scrapbook-board>.tape {
-    background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .38) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important;
-    opacity: .9
-  }
-  html.story #scrapbook .scrapbook-board .scrap-card .scrap-paper,
-  html.story #scrapbook .scrapbook-board .scrap-card--a .scrap-paper,
-  html.story #scrapbook .scrapbook-board .scrap-card--b .scrap-paper,
-  html.story #scrapbook .scrapbook-board .scrap-card--c .scrap-paper,
-  html.story #scrapbook .scrapbook-board .scrap-card--d .scrap-paper,
-  html.story #scrapbook .scrapbook-board .scrap-card--e .scrap-paper {
-    background: linear-gradient(180deg, #fffdf8 0%, #f7ecdb 100%) !important;
-    border-color: rgba(233, 194, 124, .55) !important;
-    box-shadow: 0 26px 46px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(233, 194, 124, .35), inset 0 1px 0 #fff !important
-  }
-  html.story #scrapbook .scrapbook-board .scrap-card .scrap-tape {
-    background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .4) 0 4px, transparent 4px 8px), linear-gradient(90deg, #c9964a, #e9c27c) !important
-  }
-  html.story #scrapbook .scrapbook-board .scrap-card .scrap-caption { color: #442636 }
-  html.story #scrapbook .scrapbook-board .scrap-card .scrap-no { color: var(--n-gold3) }
-  html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-paper {
-    background: linear-gradient(160deg, rgba(50, 28, 78, .96) 0%, rgba(20, 11, 36, .98) 100%) !important;
-    border-color: var(--n-line) !important;
-    box-shadow: 0 26px 46px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(233, 194, 124, .28), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  .scrap-card--f .scrap-ps p, html.story #scrapbook .scrap-card--f .scrap-ps p { color: var(--n-ivory) !important }
-  .scrap-ps__label, html.story #scrapbook .scrap-ps__label { color: var(--n-gold) !important }
-  .scrap-ps__sign, html.story #scrapbook .scrap-ps__sign { color: var(--n-rose2) !important }
-  .scrap-card--f .scrap-no, html.story #scrapbook .scrap-card--f .scrap-no { color: var(--n-gold) !important }
-  .scrap-seal {
-    background: linear-gradient(145deg, #fff0cf, #e9c27c 52%, #c9964a) !important;
-    color: #2a1326 !important;
-    box-shadow: 0 12px 22px -10px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .6) !important
-  }
-  .scrap-seal small, .scrap-seal strong { color: #2a1326 !important }
-
-  /* ---------- 9. reasons: glass flip cards ---------- */
-  .reason-face {
-    border-color: var(--n-line) !important;
-    box-shadow: 0 26px 46px -28px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 40px -20px color-mix(in srgb, var(--ra) 70%, transparent) !important
-  }
-  .reason-face--front {
-    background:
-      radial-gradient(circle at 82% 14%, color-mix(in srgb, var(--ra) 28%, transparent) 0%, transparent 48%),
-      linear-gradient(155deg, rgba(44, 26, 68, .93) 0%, rgba(18, 10, 32, .96) 100%) !important
-  }
-  .reason-face--front::after { border-color: rgba(233, 194, 124, .28) !important }
-  .reason-face--back {
-    background:
-      radial-gradient(circle at 18% 12%, rgba(255, 224, 170, .14) 0%, transparent 46%),
-      linear-gradient(155deg, rgba(56, 30, 84, .97) 0%, rgba(22, 12, 38, .98) 100%) !important;
-    border-color: var(--n-line) !important
-  }
-  .reason-no { background: rgba(233, 194, 124, .14) !important; color: var(--n-gold2) !important; border: 1px solid var(--n-line2); box-shadow: none !important }
-  .reason-ico { background: rgba(233, 194, 124, .1) !important; color: var(--n-gold2) !important; box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .8), inset 0 0 0 1px var(--n-line) !important }
-  .reason-tap { color: var(--n-rose2) !important }
-  .reason-back-ico { color: var(--n-gold) !important }
-  .reason-text { color: var(--n-ivory) !important }
-  .reason-card:focus-visible { outline-color: var(--n-gold) !important }
-
-  /* ---------- 10. letter ---------- */
-  .envelope { filter: drop-shadow(0 26px 34px rgba(0, 0, 0, .55)) }
-  .letter-paper { box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .9), 0 0 0 1px rgba(233, 194, 124, .45), inset 0 1px 0 #fff !important }
-  .letter-hint { color: var(--n-soft) !important }
-  .letter-stage .letter-clip { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .5)) }
-
-  /* ---------- 11. gifts: noir boxes + surprise card ---------- */
-  html.story #gifts .gift-card,
-  html.story #gifts .gift-card[data-gift="1"],
-  html.story #gifts .gift-card[data-gift="2"],
-  .gift-card,
-  .gift-card[data-gift="1"],
-  .gift-card[data-gift="2"] {
-    background: linear-gradient(165deg, rgba(46, 28, 70, .88) 0%, rgba(18, 10, 32, .94) 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 32px 58px -32px rgba(0, 0, 0, .92), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 54px -24px rgba(233, 194, 124, .32) !important
-  }
-  html.story #gifts .gift-card.is-open {
-    box-shadow: 0 36px 62px -32px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .18), 0 0 64px -18px rgba(233, 194, 124, .55) !important
-  }
-  html.story #gifts .gift-card::before { background: radial-gradient(circle, rgba(255, 224, 170, .2), rgba(255, 255, 255, 0) 70%) !important }
-  html.story #gifts .gift-stage,
-  html.story #gifts .gift-card.is-open .gift-stage {
-    background: radial-gradient(circle at 50% 34%, rgba(255, 220, 170, .14), transparent 62%), linear-gradient(170deg, rgba(10, 6, 20, .62), rgba(10, 6, 20, .28)) !important;
-    box-shadow: inset 0 0 0 1px var(--n-line2), 0 0 0 2px rgba(233, 194, 124, .08) !important
-  }
-  html.story #gifts .gift-open__label {
-    background: rgba(12, 7, 22, .74) !important;
-    border: 1px solid var(--n-line) !important;
-    color: var(--n-gold2) !important;
-    box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .8) !important
-  }
-  html.story #gifts .gift-card.is-open .gift-open__label { color: var(--n-gold2) !important }
-  .gift-no, html.story #gifts .gift-no { background: rgba(233, 194, 124, .14) !important; color: var(--n-gold2) !important; box-shadow: inset 0 0 0 1px var(--n-line2) !important }
-  .gift-title, html.story #gifts .gift-title { color: var(--n-ivory) !important }
-  .gift-reveal__eyebrow { color: var(--n-gold) !important }
-  .gift-reveal__text { color: var(--n-ivory) !important }
-  .gift-reveal__sign { color: var(--n-rose2) !important }
-  .gift-reveal__heart { color: var(--n-rose) !important }
-  html.story #gifts .gift-modal__backdrop { background: radial-gradient(circle at 50% 42%, rgba(24, 13, 42, .78), rgba(7, 4, 13, .92)) !important }
-  html.story #gifts .gift-modal__card {
-    background: linear-gradient(165deg, #26143c 0%, #180d2a 55%, #120a20 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 42px 84px -34px rgba(0, 0, 0, .96), 0 0 0 1px rgba(233, 194, 124, .16), 0 0 70px -24px rgba(233, 194, 124, .35), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  html.story #gifts .gift-modal__tape { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .35) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important; opacity: .95 }
-  html.story #gifts .gift-modal__close { background: rgba(34, 20, 56, .9) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important; box-shadow: none !important }
-  html.story #gifts .gift-modal__from { color: var(--n-gold) !important; opacity: .9 }
-  html.story #gifts .gift-modal__label { background: rgba(233, 194, 124, .12) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important }
-  html.story #gifts .gift-modal__title { color: var(--n-gold2) !important }
-  html.story #gifts .gift-modal__text { color: var(--n-ivory) !important }
-  html.story #gifts .gift-modal__sign { color: var(--n-rose2) !important }
-  html.story #gifts .gift-modal__heart { color: var(--n-rose) !important }
-
-  /* ---------- 12. balloons ---------- */
-  .balloon-board,
-  html.story #balloons .balloon-board {
-    background: linear-gradient(165deg, rgba(42, 24, 66, .82) 0%, rgba(16, 9, 28, .9) 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 38px 74px -40px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 70px -24px rgba(233, 194, 124, .28) !important;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px)
-  }
-  .pop-balloon__note {
-    background: rgba(12, 7, 22, .86) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  .pop-balloon__msg, html.story #balloons .pop-balloon__msg { color: var(--n-gold2) !important }
-  .balloon-foot p, .balloon-foot { color: var(--n-soft) }
-  .balloon-count { background: rgba(233, 194, 124, .14) !important; color: var(--n-gold2) !important; border: 1px solid var(--n-line2) }
-
-  /* ---------- 13. sweet notes jar ---------- */
-  .jar-note,
-  html.story #jar .jar-note {
-    background: linear-gradient(160deg, rgba(42, 25, 66, .9) 0%, rgba(16, 9, 28, .95) 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 30px 52px -30px rgba(0, 0, 0, .92), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 50px -24px rgba(233, 194, 124, .3) !important
-  }
-  .jar-note__tape { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important; opacity: .9 }
-  .jar-note__text, html.story #jar .jar-note__text { color: var(--n-ivory) !important }
-  .jar-note__count, html.story #jar .jar-note__count { background: rgba(233, 194, 124, .12) !important; color: var(--n-gold2) !important; border: 1px solid var(--n-line2) }
-  .jar-art__glow { background: radial-gradient(circle, rgba(233, 194, 124, .32) 0%, rgba(255, 120, 170, .14) 44%, rgba(255, 255, 255, 0) 72%) !important }
-
-  /* ---------- 14. wish wall ---------- */
-  .wall-feature,
-  html.story #wishes .wall-feature {
-    background: linear-gradient(160deg, rgba(44, 26, 68, .86) 0%, rgba(16, 9, 28, .92) 100%) !important;
-    border: 1.5px dashed var(--n-line) !important;
-    box-shadow: 0 26px 48px -26px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  .wall-feature p, html.story #wishes .wall-feature p { color: var(--n-ivory) !important; text-shadow: none }
-  .wall-feature__sign, html.story #wishes .wall-feature__sign { color: var(--n-gold) !important }
-  .wall-feature__heart { background: radial-gradient(circle at 35% 25%, #ffc0da, #f06a9d 62%, #c73d74) !important; box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .7) !important }
-  .wall-feature__heart .ico { color: #fff !important }
-  .wall-feature__tape { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important; opacity: .9 }
-  .wish-float,
-  html.story #wishes .wish-float {
-    background: linear-gradient(155deg, rgba(48, 28, 74, .92) 0%, rgba(20, 11, 36, .94) 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 22px 36px -22px rgba(0, 0, 0, .92), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 34px -20px color-mix(in srgb, var(--c2) 60%, transparent) !important
-  }
-  .wish-float::before, html.story #wishes .wish-float::before {
-    background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 4px, transparent 4px 8px), linear-gradient(90deg, #c9964a, #e9c27c) !important;
-    opacity: .92
-  }
-  .wish-float::after, html.story #wishes .wish-float::after { border-color: rgba(233, 194, 124, .3) !important }
-  .wish-ico, html.story #wishes .wish-ico { background: rgba(233, 194, 124, .12) !important; color: var(--n-gold2) !important; box-shadow: inset 0 0 0 1px var(--n-line2) !important }
-  .wish-text, html.story #wishes .wish-text { color: var(--n-ivory) !important }
-  .wall-foot p, html.story #wishes .wall-foot p { color: var(--n-soft) !important }
-
-  /* ---------- 15. scratch card ---------- */
-  .scratch-card,
-  html.story #scratch .scratch-card {
-    background: linear-gradient(165deg, rgba(42, 24, 66, .86) 0%, rgba(16, 9, 28, .92) 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 40px 74px -42px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .14), 0 0 70px -24px rgba(233, 194, 124, .28) !important
-  }
-  .scratch-pad { background: linear-gradient(160deg, #2a1744 0%, #170d29 54%, #120a20 100%) !important; box-shadow: inset 0 0 0 1px var(--n-line2), 0 18px 32px -24px rgba(0, 0, 0, .9) !important }
-  .scratch-reveal {
-    background:
-      radial-gradient(circle at 16% 18%, rgba(255, 224, 170, .16) 0%, transparent 36%),
-      radial-gradient(circle at 86% 84%, rgba(255, 120, 170, .16) 0%, transparent 42%),
-      linear-gradient(160deg, #2c1846 0%, #1a0e2c 56%, #130a22 100%) !important
-  }
-  .scratch-reveal__eyebrow { color: var(--n-gold) !important }
-  .scratch-msg { color: var(--n-ivory) !important }
-  .scratch-reveal__hearts { color: var(--n-rose) !important }
-  .scratch-status { color: var(--n-soft) !important }
-  .scratch-skip { color: var(--n-soft) !important; text-decoration-color: rgba(233, 194, 124, .5) !important }
-  .scratch-skip:hover { color: var(--n-gold2) !important }
-
-  /* ---------- 16. YOUR DETAILS (WhatsApp chapter) ---------- */
-  .details { position: relative }
-  .details-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
-  .details-decor .twinkle--1 { left: 12%; top: 20% }
-  .details-decor .twinkle--2 { right: 13%; bottom: 22% }
-  .details-heart--1 { left: 16%; bottom: 24%; width: 22px; height: 22px; --fc: var(--n-rose) }
-  .details-heart--2 { right: 17%; top: 24%; width: 16px; height: 16px; --fc: var(--n-gold) }
-  .details-card {
-    position: relative;
-    width: min(100%, 520px);
-    margin: 0 auto;
-    padding: clamp(14px, 3.4vw, 24px);
-    border-radius: clamp(22px, 5vw, 30px);
-    background:
-      radial-gradient(120% 90% at 50% -10%, rgba(233, 194, 124, .16) 0%, rgba(233, 194, 124, 0) 60%),
-      linear-gradient(160deg, rgba(46, 27, 72, .9) 0%, rgba(20, 11, 36, .95) 100%);
-    border: 1px solid var(--n-line);
-    box-shadow: 0 36px 74px -36px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 244, 220, .16), 0 0 70px -26px rgba(233, 194, 124, .38);
-    overflow: hidden;
-    animation: v5Glow 5.6s ease-in-out infinite
-  }
-  .details-card::before {
-    content: "";
-    position: absolute;
-    left: 12%;
-    right: 12%;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--n-gold2), transparent);
-    opacity: .8;
-    pointer-events: none
-  }
-  .details-form { display: grid; gap: 10px; text-align: left }
-  .details-field { display: grid; gap: 5px; min-width: 0 }
-  .details-label {
-    font-size: .68rem;
-    font-weight: 700;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--n-gold);
-    padding-left: 4px
-  }
-  .details-input {
-    width: 100%;
-    height: 50px;
-    padding: 0 14px;
-    border-radius: 14px;
-    background: rgba(9, 5, 18, .66);
-    border: 1px solid var(--n-line2);
-    color: var(--n-ivory);
-    font-family: var(--f-body);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.2;
-    outline: none;
-    -webkit-appearance: none;
-    appearance: none;
-    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease
-  }
-  .details-input::placeholder { color: #9a86a4; font-weight: 500 }
-  .details-input:hover { border-color: var(--n-line) }
-  .details-input:focus {
-    border-color: var(--n-gold);
-    background: rgba(9, 5, 18, .82);
-    box-shadow: 0 0 0 4px rgba(233, 194, 124, .16), 0 0 22px -6px rgba(233, 194, 124, .5)
-  }
-  .details-input.is-invalid { border-color: #ff7a9c; box-shadow: 0 0 0 4px rgba(255, 122, 156, .16) }
-  .details-select {
-    padding-right: 40px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23e9c27c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 13px center;
-    background-size: 16px 16px;
-    cursor: pointer
-  }
-  .details-select:invalid { color: #9a86a4 }
-  .details-select option, .details-select optgroup { background: #1b1029; color: var(--n-ivory) }
-  .details-send { width: 100%; margin-top: 4px; min-height: 50px; gap: .5rem }
-  .details-send__ico { width: 20px; height: 20px; flex: none }
-  .details-status {
-    text-align: center;
-    font-size: .78rem;
-    line-height: 1.45;
-    font-weight: 600;
-    color: var(--n-soft);
-    margin: 0
-  }
-  .details-status.is-error { color: #ff9db8 }
-  @media (min-width: 620px) {
-    .details-form { grid-template-columns: 1fr 1fr; column-gap: 12px }
-    .details-send, .details-status { grid-column: 1 / -1 }
-  }
-
-  /* ---------- 17. finale ---------- */
-  html.story #celebration { background: transparent !important }
-  .finale {
-    --scallop: #150b22;
-    background:
-      radial-gradient(circle at 18% 12%, rgba(255, 110, 170, .26) 0%, rgba(255, 110, 170, 0) 40%),
-      radial-gradient(circle at 84% 74%, rgba(233, 194, 124, .2) 0%, rgba(233, 194, 124, 0) 44%),
-      linear-gradient(155deg, #2b1238 0%, #1c0d2c 46%, #0e0719 100%)
-  }
-  .finale::before { display: none }
-  .finale-glow { background: radial-gradient(circle, rgba(233, 194, 124, .26) 0%, rgba(255, 120, 170, .14) 38%, rgba(255, 255, 255, 0) 66%) !important }
-  .finale-eyebrow { color: var(--n-gold2) !important; text-shadow: 0 2px 18px rgba(233, 194, 124, .45) !important }
-  .finale-title { text-shadow: 0 14px 46px rgba(0, 0, 0, .65) !important }
-  .finale-title .ft-top { color: var(--n-ivory) }
-  .finale-title .ft-name { filter: drop-shadow(0 10px 30px rgba(233, 194, 124, .35)) }
-  .ft-emoji { color: var(--n-rose); fill: currentColor }
-  .finale-sub { color: var(--n-soft) !important; text-shadow: none }
-  .finale-art__halo { background: radial-gradient(circle, rgba(233, 194, 124, .3) 0%, rgba(255, 120, 170, .14) 42%, rgba(255, 255, 255, 0) 68%) !important }
-  .finale-seal { background: linear-gradient(145deg, #fff0cf, #e9c27c 52%, #c9964a) !important; color: #2a1326 !important; box-shadow: 0 12px 22px -10px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .6) !important }
-  .finale-seal .ico { color: #2a1326 !important }
-  .finale-btn {
-    background: linear-gradient(135deg, #fff0cf 0%, #e9c27c 46%, #c9964a 100%) !important;
-    color: #2a1326 !important;
-    border: 1px solid rgba(255, 244, 220, .65) !important;
-    box-shadow: 0 20px 36px -14px rgba(233, 194, 124, .55), 0 4px 0 #8f6a35, inset 0 1px 0 rgba(255, 255, 255, .65) !important
-  }
-  .finale-wish-btn {
-    background: rgba(16, 9, 28, .66) !important;
-    border: 1px solid var(--n-line) !important;
-    color: var(--n-ivory) !important;
-    box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14) !important;
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px)
-  }
-  .finale-wish-btn:hover { background: rgba(40, 24, 64, .82) !important; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .2) !important }
-  .finale-wish-btn__ico { color: var(--n-gold) !important }
-  .finale-sign { color: var(--n-soft) !important }
-  .finale-sign .ico { color: var(--n-rose) !important }
-  .finale .finale-lantern { filter: drop-shadow(0 0 12px rgba(255, 190, 110, .45)) }
-  .finale-balloons .balloon { opacity: .88 }
-
-  /* ---------- 18. wish card popup ---------- */
-  .wish-modal__backdrop { background: radial-gradient(circle at 50% 40%, rgba(24, 13, 42, .8), rgba(6, 3, 12, .93)) !important }
-  .wish-modal__panel {
-    background: linear-gradient(165deg, #26143c 0%, #180d2a 55%, #120a20 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 42px 84px -30px rgba(0, 0, 0, .96), 0 0 0 1px rgba(233, 194, 124, .16), 0 0 70px -24px rgba(233, 194, 124, .35), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  .wish-modal__close { background: rgba(34, 20, 56, .9) !important; border: 1px solid var(--n-line) !important; color: var(--n-gold2) !important; box-shadow: none !important }
-  .wish-modal__close:hover { background: rgba(233, 194, 124, .18) !important }
-  .wish-modal__eyebrow { color: var(--n-gold) !important }
-  .wish-modal__title { color: var(--n-ivory) !important }
-  .wish-modal__frame { background: linear-gradient(145deg, #fff0cf, #e9c27c 52%, #c9964a) !important; box-shadow: 0 24px 44px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(233, 194, 124, .4) !important }
-  .wish-modal__frame::before { background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important }
-  .wish-modal__img { background: #120a20 !important }
-  .wishcard-btn--save {
-    color: #2a1326 !important;
-    background: linear-gradient(135deg, #fff0cf 0%, #e9c27c 46%, #c9964a 100%) !important;
-    box-shadow: 0 16px 28px -12px rgba(233, 194, 124, .55), inset 0 1px 0 rgba(255, 255, 255, .6) !important
-  }
-  .wishcard-btn--save:hover { box-shadow: 0 20px 34px -12px rgba(233, 194, 124, .65), inset 0 1px 0 rgba(255, 255, 255, .65) !important }
-  .wish-modal__hint { color: var(--n-dim) !important }
-
-  /* ---------- 19. quieter motion + phones ---------- */
-  @media (max-width: 640px) {
-    html.story .story-nav { background: rgba(18, 10, 32, .86) !important }
-    .wish-modal__backdrop { background: radial-gradient(circle at 50% 40%, rgba(24, 13, 42, .88), rgba(6, 3, 12, .96)) !important; -webkit-backdrop-filter: none; backdrop-filter: none }
-    html.story #gifts .gift-modal__backdrop { background: radial-gradient(circle at 50% 42%, rgba(24, 13, 42, .9), rgba(7, 4, 13, .96)) !important }
-  }
-  @media (max-height: 700px) {
-    .details-card { padding: 12px 14px }
-    .details-input { height: 46px }
-    .details-send { min-height: 46px }
-    .details-form { gap: 8px }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html.story #main::before,
-    html.story .story-aura i,
-    .section-title .accent,
-    .gate-hi,
-    .hero-dear .script-name,
-    .finale-title .ft-name,
-    .details-card { animation: none !important }
-  }
-
-  /* ---------- V5 polish fixes ---------- */
-  .section-head::after {
-    height: 2px !important;
-    margin-top: .82rem !important;
-    border-radius: 999px;
-    background: linear-gradient(90deg, transparent 0%, var(--n-gold) 18%, var(--n-gold2) 50%, var(--n-gold) 82%, transparent 100%) !important;
-    box-shadow: 0 0 16px rgba(233, 194, 124, .55) !important
-  }
-  html.story .story-scene [class$="-decor"] .twinkle,
-  html.story .story-scene [class$="-decor"] svg.twinkle {
-    width: 16px !important;
-    height: 16px !important;
-    max-width: 16px;
-    max-height: 16px
-  }
-  .details-decor .twinkle {
-    width: 18px;
-    height: 18px;
-    color: var(--n-gold);
-    filter: drop-shadow(0 0 6px rgba(233, 194, 124, .6))
-  }
-  .details-decor .floating-heart { width: 20px; height: 20px }
-
-  html.story .hero-note::before {
-    background: linear-gradient(180deg, rgba(233, 194, 124, .16), rgba(233, 194, 124, .06));
-    border: 1px solid var(--n-line2);
-    box-shadow: 0 14px 26px -18px rgba(0, 0, 0, .8)
-  }
-
-  html.story #wishes .wall-foot p,
-  .wall-foot p {
-    background: rgba(20, 11, 36, .72) !important;
-    border: 1px solid var(--n-line) !important;
-    color: var(--n-gold2) !important;
-    box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  html.story #wishes .wall-foot .love-heart { background: radial-gradient(circle at 35% 25%, #ffc0da, #f06a9d 62%, #c73d74) !important }
-
-  /* the 6th scrapbook card is a normal polaroid again; the P.S. note goes dark */
-  html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-paper {
-    background: linear-gradient(180deg, #fffdf8 0%, #f7ecdb 100%) !important;
-    border-color: rgba(233, 194, 124, .55) !important;
-    box-shadow: 0 26px 46px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(233, 194, 124, .35), inset 0 1px 0 #fff !important
-  }
-  html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-caption { color: #442636 !important }
-  html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-no { color: var(--n-gold3) !important }
-  html.story #scrapbook .scrap-ps__inner {
-    background:
-      radial-gradient(110% 80% at 50% 0%, rgba(233, 194, 124, .16) 0%, rgba(233, 194, 124, 0) 62%),
-      linear-gradient(160deg, rgba(48, 28, 74, .94) 0%, rgba(20, 11, 36, .96) 100%) !important;
-    border: 1px solid var(--n-line) !important;
-    box-shadow: 0 26px 46px -24px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 244, 220, .14) !important
-  }
-  html.story #scrapbook .scrap-ps p { color: var(--n-ivory) !important }
-  html.story #scrapbook .scrap-ps__label { color: var(--n-gold) !important }
-  html.story #scrapbook .scrap-ps__sign { color: var(--n-rose2) !important }
-  html.story #scrapbook .scrap-ps__tape {
-    background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important
-  }
-
-  /* ---------- V5 polish round 3 ---------- */
-  .gate .float-heart {
-    position: absolute;
-    opacity: .85
-  }
-  .gate .cloud,
-  html.story .story-scene .cloud { opacity: .1 !important }
-  .gate-flower { opacity: .55 }
-
-  .balloon-foot p,
-  html.story #balloons .balloon-foot p {
-    background: rgba(20, 11, 36, .72) !important;
-    border: 1px solid var(--n-line2) !important;
-    color: var(--n-soft) !important;
-    box-shadow: none !important
-  }
-  html.story #balloons .balloon-count { color: var(--n-gold2) !important }
-
-  /* gift modal sits above the scene decorations and fits the screen */
-  html.story #gifts .gift-modal { z-index: 60 }
-
-  .letter-paper>.tape {
-    background: repeating-linear-gradient(45deg, rgba(255, 244, 220, .4) 0 5px, transparent 5px 10px), linear-gradient(90deg, #c9964a, #e9c27c) !important;
-    opacity: .92
-  }
-
-
-
-  /* ==========================================================================
      V6 — LONG SCROLL PAGE + restored Next button
      Every chapter is shown in normal page flow again (scroll like the first
      version), inside the Noir Royale night sky. The story engine now follows
@@ -17468,7 +16605,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
     will-change: auto !important;
     padding-top: calc(var(--story-top) + 26px) !important;
     padding-bottom: calc(var(--story-bottom) + 30px) !important;
-    border-top: 1px solid rgba(233, 194, 124, .1);
+    border-top: 1px solid rgba(200, 92, 136, .12);
     scroll-margin-top: 0
   }
   html.story.story-flow .story-scene:first-of-type { border-top: 0; padding-top: calc(var(--story-top) + 34px) !important }
@@ -17480,19 +16617,6 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
   /* the old "scroll for more" chevron is not needed on a scrolling page */
   html.story.story-flow .story-more { display: none !important }
 
-  /* Next is back, in champagne gold */
-  html.story.story-flow .story-btn--next,
-  html.story.story-flow .story-btn--next:hover:not(:disabled) {
-    background: linear-gradient(120deg, #f9e6bd 0%, #e9c27c 34%, #fff4da 52%, #e9c27c 70%, #c9964a 100%) !important;
-    color: #2a1326 !important;
-    box-shadow: 0 12px 24px -12px rgba(233, 194, 124, .8), inset 0 1px 0 rgba(255, 255, 255, .55) !important
-  }
-  html.story.story-flow .story-btn--next:hover:not(:disabled) { filter: brightness(1.06) }
-  html.story.story-flow .story-btn--next::after { background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%) }
-  html.story.story-flow .story-nav { gap: .32rem; padding: .32rem .42rem }
-  html.story.story-flow .story-btn--next:disabled { filter: saturate(.35) brightness(.8); opacity: .55 }
-  html.story.story-flow .story-tip { bottom: calc(var(--story-bottom) - 26px) }
-
   /* ==========================================================================
      V7 — PLAIN SCROLL PAGE
      No chapter pages, no Next/Back, no dots. The visitor just scrolls and
@@ -17500,18 +16624,418 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
      ========================================================================== */
   html.story.plain-page .story-scene:not(.is-active):not(.is-leaving) *,
   html.story.plain-page .story-scene.is-leaving * { animation-play-state: running !important }
-  html.story.plain-page .story-scene { border-top-color: rgba(233, 194, 124, .08) }
-  /* the slim gold reading bar at the very top */
+  html.story.plain-page .story-scene { border-top-color: rgba(200, 92, 136, .1) }
+  /* the slim pink reading bar at the very top */
   html.story.plain-page .scroll-progress {
     display: block !important;
-    height: 3px !important;
-    background: rgba(233, 194, 124, .1) !important
+    height: 4px !important;
+    background: rgba(200, 92, 136, .12) !important
   }
   html.story.plain-page .scroll-progress span {
-    background: linear-gradient(90deg, #ff8fb8, #e9c27c 55%, #fff0cf) !important;
-    box-shadow: 0 0 14px rgba(233, 194, 124, .8) !important
+    background: linear-gradient(90deg, #FFB7D2, #F58FB5 45%, #C85C88) !important;
+    box-shadow: 0 0 12px rgba(245, 143, 181, .55) !important
   }
 
+
+  /* ==========================================================================
+     V8 — PINK IS BACK, ROOMY READABLE CARDS, DETAILS AT THE END
+     The soft pink theme returns (no dark velvet). The page keeps the plain
+     scroll flow, the cards get real size and clear text, and the WhatsApp
+     details form is now the very last section.
+     ========================================================================== */
+
+  /* ---------- 0. small layout fixes kept from before ---------- */
+  html.story #gifts .gift-modal { z-index: 60 }
+  .details-decor { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none }
+  .details-decor .twinkle { width: 18px; height: 18px; color: var(--rose); filter: drop-shadow(0 0 6px rgba(245, 143, 181, .55)) }
+  .details-decor .floating-heart { width: 20px; height: 20px; z-index: 2 }
+  .details-decor .twinkle--1 { left: 12%; top: 18% }
+  .details-decor .twinkle--2 { right: 13%; bottom: 20% }
+  .details-heart--1 { left: 14%; bottom: 22%; width: 24px; height: 24px; --fc: var(--rose) }
+  .details-heart--2 { right: 15%; top: 22%; width: 18px; height: 18px; --fc: #F3B85E }
+
+  /* ---------- 1. roomy, readable chapter headers on the scroll page ---------- */
+  html.story.plain-page .story-scene { color: var(--ink) }
+  html.story.plain-page .story-scene .section-head { margin-bottom: clamp(1.5rem, 4.6vw, 2.5rem) }
+  html.story.plain-page .story-scene .script-label {
+    font-size: clamp(1.3rem, 4.5vw, 1.75rem);
+    gap: .4rem;
+    margin-bottom: .35rem;
+    line-height: 1.15
+  }
+  html.story.plain-page .story-scene .chapter-no {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 .5rem;
+    font-size: .7rem;
+    letter-spacing: .08em;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid rgba(255, 255, 255, .98);
+    color: var(--deep-dark);
+    box-shadow: 0 7px 14px -9px rgba(150, 60, 98, .5)
+  }
+  html.story.plain-page .story-scene .section-title {
+    font-size: clamp(2rem, 7.3vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -.02em
+  }
+  html.story.plain-page .story-scene .section-lead {
+    font-size: clamp(1rem, 3.9vw, 1.1rem);
+    line-height: 1.68;
+    margin-top: .7rem;
+    max-width: 36rem
+  }
+  html.story.plain-page .story-scene .section-head .title-ico { width: .86em; height: .86em }
+
+  /* ---------- 2. scrapbook: big crisp cards and bigger captions ---------- */
+  html.story.plain-page #scrapbook .scrapbook-board {
+    padding: clamp(16px, 4vw, 30px);
+    border-radius: clamp(24px, 5vw, 42px)
+  }
+  html.story.plain-page #scrapbook .scrapbook-board::before { inset: 7px }
+  html.story.plain-page #scrapbook .scrapbook-board > .tape {
+    width: clamp(58px, 14vw, 88px);
+    height: clamp(16px, 4vw, 22px);
+    top: -9px
+  }
+  html.story.plain-page #scrapbook .scrap-bouquet { width: clamp(52px, 13vw, 86px); top: -34px; right: clamp(10px, 3.4vw, 30px) }
+  html.story.plain-page #scrapbook .scrap-seal {
+    width: clamp(56px, 14vw, 74px);
+    right: clamp(10px, 3.4vw, 28px);
+    bottom: -22px
+  }
+  html.story.plain-page #scrapbook .scrap-seal small { font-size: clamp(.42rem, 1.5vw, .54rem); letter-spacing: .09em }
+  html.story.plain-page #scrapbook .scrap-seal strong { font-size: clamp(.95rem, 3.1vw, 1.28rem) }
+  html.story.plain-page #scrapbook .love-heart--scrap {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    right: clamp(10px, 3vw, 22px);
+    bottom: clamp(10px, 3vw, 22px)
+  }
+  html.story.plain-page #scrapbook .scrap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "a a" "b c" "d d" "e f" "g g";
+    gap: clamp(13px, 3.4vw, 20px)
+  }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card .scrap-paper {
+    padding: clamp(11px, 3vw, 16px) clamp(11px, 3vw, 16px) clamp(15px, 3.8vw, 22px);
+    box-shadow: 0 24px 40px -26px rgba(150, 62, 98, .5), inset 0 1px 0 #fff;
+    transform: rotate(var(--myrot, -1.2deg))
+  }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--a .scrap-paper { border-radius: 26px 22px 26px 30px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--b .scrap-paper { border-radius: 28px 28px 40px 40px/28px 28px 24px 24px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--c .scrap-paper { border-radius: 28px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-paper { border-radius: 24px 36px 24px 32px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--e .scrap-paper { border-radius: 32px 22px 26px 22px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--f .scrap-paper { border-radius: 26px 26px 34px 26px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card .scrap-tape { width: 62px; height: 20px; top: -10px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card .scrap-art {
+    aspect-ratio: 1 / 1 !important;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-bottom: .7rem;
+    border-radius: 18px
+  }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--a .scrap-paper,
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-paper {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(10px, 3vw, 16px);
+    padding: clamp(11px, 3vw, 16px)
+  }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-paper { flex-direction: row-reverse }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--a .scrap-art,
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-art {
+    flex: 0 0 42%;
+    width: 42%;
+    aspect-ratio: 1.05 / 1 !important;
+    align-self: center;
+    margin-bottom: 0;
+    border-radius: 42% 58% 48% 52%/48% 42% 58% 52% !important
+  }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-art { border-radius: 60px 60px 18px 18px !important }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card .scrap-caption {
+    font-family: var(--f-hand);
+    font-weight: 700;
+    font-size: clamp(1.42rem, 5vw, 1.8rem);
+    line-height: 1.14;
+    color: #47213A;
+    text-align: center;
+    text-wrap: balance
+  }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--a .scrap-caption,
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-caption {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    font-size: clamp(1.5rem, 5.2vw, 1.95rem);
+    line-height: 1.13
+  }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-no {
+    left: 10px;
+    top: 10px;
+    padding: .24rem .56rem;
+    font-size: clamp(.6rem, 2.2vw, .7rem);
+    letter-spacing: .08em;
+    background: rgba(255, 255, 255, .94);
+    color: var(--num, #B54976)
+  }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-no { left: auto; right: 10px; top: 10px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card .scrap-icon { width: 26px; height: 26px; right: 8px; top: 8px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-icon { right: auto; left: 8px; top: 8px }
+  html.story.plain-page #scrapbook .scrapbook-board .scrap-card .scrap-icon .ico { width: 15px; height: 15px }
+  html.story.plain-page #scrapbook .scrap-ps__inner {
+    padding: clamp(1.7rem, 4.6vw, 2.3rem) clamp(1.25rem, 3.8vw, 2.2rem) clamp(1.2rem, 3.4vw, 1.7rem);
+    border-radius: 18px 26px 20px 28px;
+    transform: rotate(-1.4deg)
+  }
+  html.story.plain-page #scrapbook .scrap-ps__tape { width: 62px; height: 17px; top: 9px }
+  html.story.plain-page #scrapbook .scrap-ps__label { font-size: clamp(1.55rem, 4.9vw, 1.95rem) }
+  html.story.plain-page #scrapbook .scrap-ps p {
+    font-size: clamp(1.34rem, 4.5vw, 1.68rem);
+    line-height: 1.22;
+    color: #47213A;
+    font-weight: 600
+  }
+  html.story.plain-page #scrapbook .scrap-ps__sign { font-size: clamp(.78rem, 2.8vw, .9rem); margin-right: 30px }
+  html.story.plain-page #scrapbook .scrap-ps__flower { width: 30px; height: 30px; right: 12px; bottom: 13px }
+  @media (min-width: 640px) {
+    html.story.plain-page #scrapbook .scrap-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-areas: "a a b" "c d d" "e f f" "g g g";
+      gap: 18px
+    }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--f .scrap-paper {
+      flex-direction: row;
+      align-items: center;
+      gap: 18px;
+      padding: clamp(12px, 2.4vw, 16px)
+    }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--f .scrap-art {
+      flex: 0 0 42%;
+      width: 42%;
+      aspect-ratio: 1 / 1 !important;
+      min-height: 0;
+      margin-bottom: 0
+    }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--f .scrap-caption {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(1.5rem, 3vw, 1.85rem);
+      line-height: 1.14
+    }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--f .scrap-no { left: auto; right: 10px; top: 10px }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--f .scrap-icon { right: auto; left: 10px; top: 10px }
+    html.story.plain-page #scrapbook .scrap-ps__inner {
+      align-items: center;
+      text-align: center;
+      padding-left: clamp(1.6rem, 4vw, 3rem);
+      padding-right: clamp(1.6rem, 4vw, 3rem)
+    }
+    html.story.plain-page #scrapbook .scrap-ps__sign { align-self: center; margin-right: 0 }
+    html.story.plain-page #scrapbook .scrap-ps p { font-size: clamp(1.42rem, 2.8vw, 1.72rem); max-width: 34rem }
+    html.story.plain-page #scrapbook .scrap-bouquet { top: -44px }
+  }
+  @media (min-width: 980px) {
+    html.story.plain-page #scrapbook .scrap-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas: "a a a a a a a b b b b b" "c c c c d d d d d d d d" "e e e f f f f f g g g g";
+      gap: 22px
+    }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--a .scrap-art,
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-art { aspect-ratio: 1.15 / 1 !important }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--f .scrap-art { aspect-ratio: 1.15 / 1 !important }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card .scrap-caption { font-size: clamp(1.5rem, 1.8vw, 1.82rem) }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--a .scrap-caption,
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--d .scrap-caption { font-size: clamp(1.62rem, 2vw, 1.96rem) }
+    html.story.plain-page #scrapbook .scrapbook-board .scrap-card--f .scrap-caption { font-size: clamp(1.4rem, 1.6vw, 1.72rem) }
+  }
+
+  /* ---------- 3. reasons: big flip cards, clear text ---------- */
+  html.story.plain-page #reasons .reasons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.8rem, 3vw, 1.15rem);
+    max-width: 920px
+  }
+  html.story.plain-page #reasons .reason-card { min-height: clamp(166px, 46vw, 198px); border-radius: clamp(20px, 5vw, 26px) }
+  html.story.plain-page #reasons .reason-face { padding: clamp(.9rem, 3.6vw, 1.15rem); gap: .42rem }
+  html.story.plain-page #reasons .reason-face--front::after { inset: 8px; border-radius: calc(clamp(20px, 5vw, 26px) - 7px) }
+  html.story.plain-page #reasons .reason-no { left: 12px; top: 11px; min-width: 27px; height: 26px; font-size: .64rem }
+  html.story.plain-page #reasons .reason-ico { width: 46px; height: 46px }
+  html.story.plain-page #reasons .reason-ico .ico { width: 24px; height: 24px }
+  html.story.plain-page #reasons .reason-tap { font-size: clamp(1.08rem, 4.2vw, 1.26rem) }
+  html.story.plain-page #reasons .reason-back-ico { width: 22px; height: 22px }
+  html.story.plain-page #reasons .reason-text {
+    font-size: clamp(.98rem, 3.8vw, 1.06rem);
+    line-height: 1.48;
+    font-weight: 600;
+    color: #44203A
+  }
+  @media (min-width: 760px) {
+    html.story.plain-page #reasons .reasons-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; max-width: 1000px }
+    html.story.plain-page #reasons .reason-card { min-height: clamp(176px, 24vw, 214px) }
+    html.story.plain-page #reasons .reason-tap { font-size: 1.2rem }
+    html.story.plain-page #reasons .reason-text { font-size: 1.02rem }
+  }
+
+  /* ---------- 4. wish wall: soft pink notes with bigger writing ---------- */
+  html.story.plain-page #wishes .wall-feature {
+    margin-bottom: clamp(1.6rem, 4.6vw, 2.6rem);
+    padding: clamp(1.7rem, 5vw, 2.5rem) clamp(1.3rem, 5vw, 2.4rem) clamp(1.3rem, 4vw, 1.8rem);
+    border-radius: 26px 34px 24px 32px
+  }
+  html.story.plain-page #wishes .wall-feature p { font-size: clamp(1.16rem, 4.3vw, 1.5rem); line-height: 1.48; color: var(--ink) }
+  html.story.plain-page #wishes .wall-feature__sign { margin-top: .55rem; font-size: clamp(1.1rem, 3.9vw, 1.36rem); color: var(--deep-dark) }
+  html.story.plain-page #wishes .wall-feature__tape { width: 90px; height: 22px; top: -11px }
+  html.story.plain-page #wishes .wall-feature__heart { width: 44px; height: 44px; top: -15px; left: clamp(8px, 2.4vw, 18px) }
+  html.story.plain-page #wishes .wall-feature__heart .ico { width: 22px; height: 22px }
+  html.story.plain-page #wishes .wall-grid { column-count: 2; column-gap: clamp(12px, 3vw, 20px); max-width: 1020px; margin-inline: auto }
+  html.story.plain-page #wishes .wish-note { margin-bottom: clamp(14px, 3vw, 22px) }
+  html.story.plain-page #wishes .wish-float {
+    padding: clamp(1.4rem, 4.2vw, 1.85rem) clamp(.95rem, 3.4vw, 1.4rem) clamp(1.05rem, 3.6vw, 1.35rem);
+    gap: .5rem;
+    box-shadow: 0 22px 34px -24px rgba(100, 45, 115, .45), inset 0 1px 0 rgba(255, 255, 255, .8);
+    border-color: rgba(255, 255, 255, .72)
+  }
+  html.story.plain-page #wishes .wish-note:nth-child(3n+1) .wish-float { border-radius: 24px 24px 26px 8px !important }
+  html.story.plain-page #wishes .wish-note:nth-child(3n+2) .wish-float { border-radius: 24px 8px 24px 24px !important }
+  html.story.plain-page #wishes .wish-note:nth-child(3n) .wish-float { border-radius: 8px 24px 24px 24px !important }
+  html.story.plain-page #wishes .wish-float::before { width: 52px; height: 16px; top: -8px }
+  html.story.plain-page #wishes .wish-float::after { width: 34px; height: 34px; right: 9%; bottom: 8% }
+  html.story.plain-page #wishes .wish-ico { width: clamp(34px, 9vw, 40px); height: clamp(34px, 9vw, 40px) }
+  html.story.plain-page #wishes .wish-text {
+    font-size: clamp(1.34rem, 5vw, 1.7rem);
+    line-height: 1.16;
+    font-weight: 700;
+    color: var(--ink-c)
+  }
+  html.story.plain-page #wishes .wall-foot { margin-top: clamp(1.4rem, 4vw, 2.2rem) }
+  html.story.plain-page #wishes .wall-foot p { font-size: clamp(1.12rem, 3.9vw, 1.32rem); padding: .5rem 1.1rem; color: var(--ink-soft) }
+  html.story.plain-page #wishes .wall-foot .love-heart { width: 40px; height: 40px }
+  @media (min-width: 900px) {
+    html.story.plain-page #wishes .wall-grid { column-count: 3; column-gap: 22px }
+    html.story.plain-page #wishes .wish-text { font-size: clamp(1.38rem, 2vw, 1.72rem) }
+  }
+
+  /* ---------- 5. your details: the last chapter, in warm pink ---------- */
+  .details {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255, 255, 255, .85) 0, rgba(255, 255, 255, 0) 26%),
+      radial-gradient(circle at 88% 78%, rgba(255, 214, 231, .6) 0, rgba(255, 214, 231, 0) 28%),
+      linear-gradient(180deg, #FFE5EF 0%, #FFF2F6 52%, #F7E9FF 100%)
+  }
+  .details::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(rgba(200, 92, 136, .1) 1.2px, transparent 1.5px) 0 0/28px 28px;
+    -webkit-mask-image: radial-gradient(80% 70% at 50% 42%, #000 10%, transparent 88%);
+    mask-image: radial-gradient(80% 70% at 50% 42%, #000 10%, transparent 88%)
+  }
+  .details > .container { position: relative; z-index: 2 }
+  .details-card {
+    position: relative;
+    width: min(100%, 540px);
+    margin: 0 auto;
+    padding: clamp(16px, 4vw, 28px);
+    border-radius: clamp(22px, 5vw, 32px);
+    background:
+      radial-gradient(120% 90% at 50% -10%, rgba(255, 255, 255, .96) 0%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(160deg, #FFFFFF 0%, #FFF4F8 46%, #FFE7F1 100%);
+    border: 1.5px dashed rgba(200, 92, 136, .36);
+    box-shadow: 0 34px 66px -40px rgba(150, 65, 100, .55), 0 0 0 6px rgba(255, 255, 255, .55), inset 0 1px 0 #fff;
+    overflow: hidden
+  }
+  .details-card::before {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(245, 143, 181, .9), transparent);
+    pointer-events: none
+  }
+  .details-form { display: grid; gap: 12px; text-align: left }
+  .details-field { display: grid; gap: 6px; min-width: 0 }
+  .details-label {
+    font-family: var(--f-body);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--deep-dark);
+    padding-left: 4px
+  }
+  .details-input {
+    width: 100%;
+    height: 52px;
+    padding: 0 15px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, .94);
+    border: 1.5px solid rgba(200, 92, 136, .26);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    outline: none;
+    box-shadow: inset 0 2px 6px rgba(160, 64, 104, .06);
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease
+  }
+  .details-input::placeholder { color: #B58FA0; font-weight: 500; opacity: 1 }
+  .details-input:hover { border-color: rgba(200, 92, 136, .48) }
+  .details-input:focus {
+    border-color: var(--rose);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(245, 143, 181, .22), inset 0 1px 4px rgba(160, 64, 104, .04)
+  }
+  .details-input.is-invalid { border-color: #E0507A; box-shadow: 0 0 0 4px rgba(224, 80, 122, .14) }
+  .details-select {
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23C85C88' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px 16px;
+    cursor: pointer
+  }
+  .details-select:invalid { color: #B58FA0 }
+  .details-select option, .details-select optgroup { background: #fff; color: var(--ink) }
+  .details-send { width: 100%; margin-top: 4px; min-height: 52px; gap: .5rem }
+  .details-send__ico { width: 20px; height: 20px; flex: none }
+  .details-status {
+    text-align: center;
+    font-size: .82rem;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin: 0
+  }
+  .details-status.is-error { color: #C0395F }
+  @media (min-width: 620px) {
+    .details-form { grid-template-columns: 1fr 1fr; column-gap: 14px }
+    .details-send, .details-status { grid-column: 1 / -1 }
+  }
+  @media (max-height: 700px) {
+    .details-card { padding: 14px 16px }
+    .details-input { height: 48px }
+    .details-send { min-height: 48px }
+    .details-form { gap: 9px }
+  }
   </style>
 </head>
 
@@ -18692,71 +18216,6 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
       </div>
     </section>
 
-    <!-- ============ YOUR DETAILS (WhatsApp) ============ -->
-    <section class="details section section--scallop" id="details" aria-labelledby="detailsTitle">
-      <div class="details-decor" aria-hidden="true">
-        <svg class="twinkle twinkle--1" viewBox="0 0 32 32">
-          <use href="#i-sparkle" />
-        </svg>
-        <svg class="twinkle twinkle--2" viewBox="0 0 32 32">
-          <use href="#i-sparkle" />
-        </svg>
-        <svg class="floating-heart ico details-heart--1" viewBox="0 0 32 30">
-          <use href="#i-heart" />
-        </svg>
-        <svg class="floating-heart ico details-heart--2" viewBox="0 0 32 30">
-          <use href="#i-heart" />
-        </svg>
-      </div>
-      <div class="container narrow">
-        <header class="section-head reveal">
-          <p class="script-label"><span class="chapter-no">10</span> one last little step</p>
-          <h2 class="section-title" id="detailsTitle">Send Your <span class="accent">Details</span> <svg
-              class="title-ico title-ico--heart" viewBox="0 0 32 30" aria-hidden="true">
-              <use href="#i-heart" />
-            </svg></h2>
-          <p class="section-lead">Write your phone number and bank type, then tap the button. WhatsApp opens with your
-            message ready &mdash; just press send there.</p>
-        </header>
-        <div class="details-card reveal" style="--d:.06s">
-          <form class="details-form" id="detailsForm" novalidate>
-            <div class="details-field">
-              <label class="details-label" for="detailNumber">Phone Number</label>
-              <input class="details-input" id="detailNumber" name="number" type="tel" inputmode="tel" autocomplete="tel"
-                placeholder="03XX XXXXXXX" maxlength="20" required>
-            </div>
-            <div class="details-field">
-              <label class="details-label" for="detailBank">Bank Type</label>
-              <select class="details-input details-select" id="detailBank" name="bank" required>
-                <option value="" selected>Select bank type</option>
-                <optgroup label="Mobile Wallets">
-                  <option value="Easypaisa">Easypaisa</option>
-                  <option value="JazzCash">JazzCash</option>
-                  <option value="UPaisa">UPaisa</option>
-                </optgroup>
-                <optgroup label="Banks">
-                  <option value="HBL">HBL</option>
-                  <option value="UBL">UBL</option>
-                  <option value="Meezan Bank">Meezan Bank</option>
-                  <option value="Bank Alfalah">Bank Alfalah</option>
-                  <option value="Other Bank">Other Bank</option>
-                </optgroup>
-              </select>
-            </div>
-            <button class="btn btn--primary details-send" id="detailsSend" type="submit">
-              <svg class="details-send__ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor"
-                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z" />
-              </svg>
-              <span>Send on WhatsApp</span>
-            </button>
-            <p class="details-status" id="detailsStatus" role="status" aria-live="polite">Your message opens in
-              WhatsApp. Press send there to deliver it.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ FINALE ============ -->
     <section class="finale section section--scallop" id="celebration" aria-labelledby="finaleTitle">
       <div class="finale-decor" aria-hidden="true">
@@ -18873,6 +18332,71 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
               class="ico" viewBox="0 0 32 30" aria-hidden="true">
               <use href="#i-heart" />
             </svg></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ YOUR DETAILS (WhatsApp) ============ -->
+    <section class="details section section--scallop" id="details" aria-labelledby="detailsTitle">
+      <div class="details-decor" aria-hidden="true">
+        <svg class="twinkle twinkle--1" viewBox="0 0 32 32">
+          <use href="#i-sparkle" />
+        </svg>
+        <svg class="twinkle twinkle--2" viewBox="0 0 32 32">
+          <use href="#i-sparkle" />
+        </svg>
+        <svg class="floating-heart ico details-heart--1" viewBox="0 0 32 30">
+          <use href="#i-heart" />
+        </svg>
+        <svg class="floating-heart ico details-heart--2" viewBox="0 0 32 30">
+          <use href="#i-heart" />
+        </svg>
+      </div>
+      <div class="container narrow">
+        <header class="section-head reveal">
+          <p class="script-label"><span class="chapter-no">10</span> one last little step</p>
+          <h2 class="section-title" id="detailsTitle">Send Your <span class="accent">Details</span> <svg
+              class="title-ico title-ico--heart" viewBox="0 0 32 30" aria-hidden="true">
+              <use href="#i-heart" />
+            </svg></h2>
+          <p class="section-lead">Write your phone number and bank type, then tap the button. WhatsApp opens with your
+            message ready &mdash; just press send there.</p>
+        </header>
+        <div class="details-card reveal" style="--d:.06s">
+          <form class="details-form" id="detailsForm" novalidate>
+            <div class="details-field">
+              <label class="details-label" for="detailNumber">Phone Number</label>
+              <input class="details-input" id="detailNumber" name="number" type="tel" inputmode="tel" autocomplete="tel"
+                placeholder="03XX XXXXXXX" maxlength="20" required>
+            </div>
+            <div class="details-field">
+              <label class="details-label" for="detailBank">Bank Type</label>
+              <select class="details-input details-select" id="detailBank" name="bank" required>
+                <option value="" selected>Select bank type</option>
+                <optgroup label="Mobile Wallets">
+                  <option value="Easypaisa">Easypaisa</option>
+                  <option value="JazzCash">JazzCash</option>
+                  <option value="UPaisa">UPaisa</option>
+                </optgroup>
+                <optgroup label="Banks">
+                  <option value="HBL">HBL</option>
+                  <option value="UBL">UBL</option>
+                  <option value="Meezan Bank">Meezan Bank</option>
+                  <option value="Bank Alfalah">Bank Alfalah</option>
+                  <option value="Other Bank">Other Bank</option>
+                </optgroup>
+              </select>
+            </div>
+            <button class="btn btn--primary details-send" id="detailsSend" type="submit">
+              <svg class="details-send__ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor"
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z" />
+              </svg>
+              <span>Send on WhatsApp</span>
+            </button>
+            <p class="details-status" id="detailsStatus" role="status" aria-live="polite">Your message opens in
+              WhatsApp. Press send there to deliver it.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -21326,8 +20850,8 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         { id: "jar", no: "07", label: "The Sweet Notes", title: "A Jar of Sweet Notes", tx: "zoomout" },
         { id: "wishes", no: "08", label: "The Wish Wall", title: "Birthday Wish Wall", tx: "curtain" },
         { id: "scratch", no: "09", label: "The Scratch Card", title: "Scratch & Smile", tx: "slide" },
-        { id: "details", no: "10", label: "Your Details", title: "Send Your Details on WhatsApp", tx: "rise" },
-        { id: "celebration", no: "♥", label: "The Finale", title: "Happy Birthday, " + birthdayConfig.recipientName + "!", tx: "finale" }
+        { id: "celebration", no: "♥", label: "The Finale", title: "Happy Birthday, " + birthdayConfig.recipientName + "!", tx: "finale" },
+        { id: "details", no: "10", label: "Your Details", title: "Send Your Details on WhatsApp", tx: "rise" }
       ];
       const STORY_MS = 820;
       const STORY_MS_FINALE = 1000;
