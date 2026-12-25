@@ -17425,6 +17425,79 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
   }
 
 
+
+  /* ==========================================================================
+     V6 — LONG SCROLL PAGE + restored Next button
+     Every chapter is shown in normal page flow again (scroll like the first
+     version), inside the Noir Royale night sky. The story engine now follows
+     the scroll position instead of swapping slides.
+     ========================================================================== */
+  html.story.story-flow { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior-y: auto !important; scroll-behavior: auto }
+  html.story.story-flow body { height: auto !important; overflow-x: hidden !important; overflow-y: visible !important; overscroll-behavior: auto !important }
+
+  html.story.story-flow #main {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 1 !important;
+    min-height: 100vh;
+    overflow: visible !important
+  }
+  /* the aurora and the stars stay behind the page while you scroll */
+  html.story.story-flow #main::before { position: fixed !important; inset: -18% !important; z-index: 0 !important; pointer-events: none }
+  html.story.story-flow #main::after { position: fixed !important; inset: 0 !important; z-index: 0 !important; pointer-events: none }
+
+  html.story.story-flow .story-scene {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center;
+    align-items: stretch;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    height: auto !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+    padding-top: calc(var(--story-top) + 26px) !important;
+    padding-bottom: calc(var(--story-bottom) + 30px) !important;
+    border-top: 1px solid rgba(233, 194, 124, .1);
+    scroll-margin-top: 0
+  }
+  html.story.story-flow .story-scene:first-of-type { border-top: 0; padding-top: calc(var(--story-top) + 34px) !important }
+  html.story.story-flow .story-scene > .container,
+  html.story.story-flow .story-scene > .finale-inner { width: 100% }
+  html.story.story-flow .story-scene .story-aura { opacity: .55 }
+  html.story.story-flow .story-scene + .story-scene .story-mark { opacity: .9 }
+
+  /* the old "scroll for more" chevron is not needed on a scrolling page */
+  html.story.story-flow .story-more { display: none !important }
+
+  /* Next is back, in champagne gold */
+  html.story.story-flow .story-btn--next,
+  html.story.story-flow .story-btn--next:hover:not(:disabled) {
+    background: linear-gradient(120deg, #f9e6bd 0%, #e9c27c 34%, #fff4da 52%, #e9c27c 70%, #c9964a 100%) !important;
+    color: #2a1326 !important;
+    box-shadow: 0 12px 24px -12px rgba(233, 194, 124, .8), inset 0 1px 0 rgba(255, 255, 255, .55) !important
+  }
+  html.story.story-flow .story-btn--next:hover:not(:disabled) { filter: brightness(1.06) }
+  html.story.story-flow .story-btn--next::after { background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%) }
+  html.story.story-flow .story-nav { gap: .32rem; padding: .32rem .42rem }
+  html.story.story-flow .story-btn--next:disabled { filter: saturate(.35) brightness(.8); opacity: .55 }
+  html.story.story-flow .story-tip { bottom: calc(var(--story-bottom) - 26px) }
+
+  @media (max-width:380px) {
+    html.story.story-flow .story-nav { left: 8px; right: 74px; gap: .1rem }
+    html.story.story-flow .story-dot { width: 9px }
+  }
+
   </style>
 </head>
 
@@ -19730,6 +19803,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
             musicBtn.disabled = false;
             if (skip) skip.removeAttribute("tabindex");
             window.scrollTo(0, 0);
+            if (typeof storyScrollTo === "function") storyScrollTo(storyIndex, true);
             updateScrollUI();
             setTimeout(function () {
               if (dock && !dock.classList.contains("is-touched")) dock.classList.add("is-touched");
@@ -21291,7 +21365,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         const main = $("#main");
         if (!main || !STORY.length) return;
 
-        root.classList.add("story");
+        root.classList.add("story", "story-flow");
         body.classList.add("story");
 
         STORY.forEach(function (cfg, i) {
@@ -21343,13 +21417,17 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           '<button class="story-more" id="storyMore" type="button" aria-label="Scroll for more in this scene">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           '</button>' +
-          '<div class="story-tip is-hidden" id="storyTip" aria-hidden="true"><span aria-hidden="true">&#8596;</span> Swipe or tap a dot to move</div>' +
+          '<div class="story-tip is-hidden" id="storyTip" aria-hidden="true"><span aria-hidden="true">&#8595;</span> Scroll or tap Next to move</div>' +
           '<nav class="story-nav" aria-label="Birthday story navigation">' +
           '<button class="story-btn story-btn--prev" id="storyPrev" type="button" aria-label="Previous scene" title="Previous (←)">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           '<span class="story-btn__label">Back</span>' +
           '</button>' +
           '<div class="story-dots" id="storyDots" role="tablist" aria-label="Scenes"></div>' +
+          '<button class="story-btn story-btn--next" id="storyNext" type="button" aria-label="Next chapter" title="Next (→)">' +
+          '<span class="story-btn__label">Next</span>' +
+          '<svg class="story-ico-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button>' +
           '</nav>' +
           '<div class="story-sheet" id="storySheet" role="dialog" aria-modal="true" aria-labelledby="storySheetTitle" hidden>' +
           '<div class="story-sheet__backdrop" data-story-close></div>' +
@@ -21402,6 +21480,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         storyUI.tip = $("#storyTip");
         storyUI.prev = $("#storyPrev");
         storyUI.dots = $("#storyDots");
+        storyUI.next = $("#storyNext");
         storyUI.sheet = $("#storySheet");
         storyUI.sheetClose = $("#storySheetClose");
         storyUI.sheetList = $("#storySheetList");
@@ -21440,6 +21519,9 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
 
         /* ---- controls ---- */
         storyUI.prev.addEventListener("click", function () { requestScene(storyDesired - 1, true, true); });
+        if (storyUI.next) {
+          storyUI.next.addEventListener("click", function () { requestScene(storyDesired + 1, true, true); });
+        }
         storyUI.dots.addEventListener("click", function (e) {
           const b = e.target.closest ? e.target.closest(".story-dot") : null;
           if (!b) return;
@@ -21566,6 +21648,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           return nxt;
         };
         main.addEventListener("touchstart", function (e) {
+          if (root.classList.contains("story-flow")) { sw = null; return; }
           if (!storyReady || !body.classList.contains("is-revealed")) { sw = null; return; }
           if (storySheetOpen || e.touches.length !== 1) { sw = null; return; }
           const t = e.target;
@@ -21696,6 +21779,8 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           else storyRunAuto();
         });
 
+        window.addEventListener("scroll", onStoryWindowScroll, { passive: true });
+
         /* ---- first scene ---- */
         const hashIdx = storyIndexById(location.hash);
         const startIdx = hashIdx >= 0 ? hashIdx : 0;
@@ -21745,13 +21830,58 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           el.style.transform = "";
           el.style.opacity = "";
           el.style.transition = "";
-          if (on) el.removeAttribute("inert"); else el.setAttribute("inert", "");
-          if (on) el.removeAttribute("aria-hidden"); else el.setAttribute("aria-hidden", "true");
+          el.removeAttribute("inert");
+          el.removeAttribute("aria-hidden");
         });
         const sc = storyScenes[index];
         if (sc) { sc.scrollTop = 0; prepareScene(sc); }
         updateStoryUI();
         updateStoryScrollHint();
+      }
+
+      let storyFromScroll = false;
+      let storyScrollLock = 0;
+      let storyScrollRaf = 0;
+
+      /* move the page to a chapter (smooth unless the visitor asked for less motion) */
+      function storyScrollTo(index, instant) {
+        const sc = storyScenes[index];
+        if (!sc) return;
+        const top = Math.max(0, Math.round(sc.getBoundingClientRect().top + (window.pageYOffset || 0)));
+        const smooth = !instant && !REDUCED;
+        const wait = smooth ? 1500 : 160;
+        storyScrollLock = Date.now() + wait;
+        try { window.scrollTo({ top: top, behavior: smooth ? "smooth" : "auto" }); }
+        catch (err) { window.scrollTo(0, top); }
+      }
+
+      /* which chapter covers the reading line of the screen right now */
+      function storySceneInView() {
+        const line = (window.pageYOffset || 0) + window.innerHeight * 0.45;
+        for (let i = 0; i < storyScenes.length; i++) {
+          const el = storyScenes[i];
+          const top = el.getBoundingClientRect().top + (window.pageYOffset || 0);
+          if (line >= top && line < top + el.offsetHeight) return i;
+        }
+        return storyIndex;
+      }
+
+      function onStoryWindowScroll() {
+        if (!storyReady || !body.classList.contains("is-revealed")) return;
+        if (storyScrollRaf) return;
+        storyScrollRaf = requestAnimationFrame(function () {
+          storyScrollRaf = 0;
+          if (!storyReady || !body.classList.contains("is-revealed")) return;
+          if (Date.now() < storyScrollLock) return;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          if (storyUI.progress && max > 0) storyUI.progress.style.transform = "scaleX(" + Math.max(.015, Math.min(1, (window.pageYOffset || 0) / max)).toFixed(4) + ")";
+          const idx = storySceneInView();
+          if (idx === storyIndex) return;
+          storyFromScroll = true;
+          requestScene(idx, false, false);
+          storyFromScroll = false;
+          try { history.replaceState({ scene: idx }, "", "#" + STORY[idx].id); } catch (err) { }
+        });
       }
 
       function stepStory() {
@@ -21762,51 +21892,27 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         const back = toIndex < fromIndex;
         const from = storyScenes[fromIndex];
         const to = storyScenes[toIndex];
-        const token = ++storyToken;
-        const ms = REDUCED ? 30 : (STORY[toIndex].tx === "finale" ? STORY_MS_FINALE : STORY_MS);
+        if (!from || !to) return;
         storyIndex = toIndex;
-        storyAnimating = true;
-
+        storyAnimating = false;
         clearTimeout(storyContentTimer);
         clearTimeout(storyFxTimer);
         hideStoryTip();
-        from.classList.remove("is-active", "is-entering", "is-content-in", "is-peek");
-        from.classList.add("is-leaving");
-        from.classList.toggle("is-back", back);
-        from.setAttribute("inert", "");
-        from.setAttribute("aria-hidden", "true");
-        from.style.transform = "";
-        from.style.opacity = "";
-        from.style.transition = "";
-
-        to.classList.remove("is-leaving", "is-content-in", "is-peek");
-        to.classList.toggle("is-back", back);
-        to.style.transform = "";
-        to.style.opacity = "";
-        to.style.transition = "";
-        to.classList.add("is-active", "is-entering");
-        to.removeAttribute("inert");
-        to.removeAttribute("aria-hidden");
-        to.scrollTop = 0;
+        from.classList.remove("is-active", "is-entering", "is-leaving", "is-back", "is-peek", "is-content-in");
+        to.classList.remove("is-entering", "is-leaving", "is-back", "is-peek");
+        to.classList.add("is-active");
         prepareScene(to);
         replayContent(to);
-        storySceneFx(toIndex, token);
-        storyBlip(back);
+        if (!storyFromScroll) {
+          storyScrollTo(toIndex, false);
+          storyBlip(back);
+          storySceneFx(toIndex, ++storyToken);
+        }
         updateStoryUI();
         updateStoryScrollHint();
-
-        const finish = function () {
-          if (token !== storyToken) return;
-          clearTimeout(storyTimer);
-          from.classList.remove("is-leaving", "is-back");
-          to.classList.remove("is-entering");
-          storyAnimating = false;
-          updateStoryScrollHint();
-          scheduleSceneExtras(toIndex);
-          if (storyAutoOn) storyRunAuto();
-          if (storyDesired !== storyIndex) stepStory();
-        };
-        storyTimer = setTimeout(finish, ms);
+        scheduleSceneExtras(toIndex);
+        if (storyAutoOn) storyRunAuto();
+        if (storyDesired !== storyIndex) stepStory();
       }
 
       function requestScene(index, pushHistory, moveFocus) {
@@ -21851,6 +21957,8 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         }
         if (storyUI.progress) storyUI.progress.style.transform = "scaleX(" + ((i + 1) / STORY.length).toFixed(4) + ")";
         if (storyUI.prev) storyUI.prev.disabled = i === 0;
+        if (storyUI.next) storyUI.next.disabled = i === STORY.length - 1;
+        if (storyUI.next) storyUI.next.setAttribute("aria-label", i === STORY.length - 1 ? "This is the last chapter" : "Next chapter: " + STORY[i + 1].label);
         if (storyUI.dots) {
           $$(".story-dot", storyUI.dots).forEach(function (b, k) {
             b.setAttribute("aria-selected", k === i ? "true" : "false");
