@@ -17493,9 +17493,23 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
   html.story.story-flow .story-btn--next:disabled { filter: saturate(.35) brightness(.8); opacity: .55 }
   html.story.story-flow .story-tip { bottom: calc(var(--story-bottom) - 26px) }
 
-  @media (max-width:380px) {
-    html.story.story-flow .story-nav { left: 8px; right: 74px; gap: .1rem }
-    html.story.story-flow .story-dot { width: 9px }
+  /* ==========================================================================
+     V7 — PLAIN SCROLL PAGE
+     No chapter pages, no Next/Back, no dots. The visitor just scrolls and
+     every chapter comes up in order, like a normal website.
+     ========================================================================== */
+  html.story.plain-page .story-scene:not(.is-active):not(.is-leaving) *,
+  html.story.plain-page .story-scene.is-leaving * { animation-play-state: running !important }
+  html.story.plain-page .story-scene { border-top-color: rgba(233, 194, 124, .08) }
+  /* the slim gold reading bar at the very top */
+  html.story.plain-page .scroll-progress {
+    display: block !important;
+    height: 3px !important;
+    background: rgba(233, 194, 124, .1) !important
+  }
+  html.story.plain-page .scroll-progress span {
+    background: linear-gradient(90deg, #ff8fb8, #e9c27c 55%, #fff0cf) !important;
+    box-shadow: 0 0 14px rgba(233, 194, 124, .8) !important
   }
 
   </style>
@@ -20438,7 +20452,7 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
          SCROLL REVEALS + AUTO FINALE
       --------------------------------------------------------------- */
       function initReveals() {
-        if (root.classList.contains("story")) return;
+        if (root.classList.contains("story") && !root.classList.contains("plain-page")) return;
         const items = $$(".reveal");
         if (!("IntersectionObserver" in window) || REDUCED) {
           items.forEach(function (el) { el.classList.add("is-visible"); });
@@ -21365,7 +21379,9 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
         const main = $("#main");
         if (!main || !STORY.length) return;
 
-        root.classList.add("story", "story-flow");
+        /* PLAIN SCROLL PAGE: every chapter sits in normal page flow.
+           No chapter pages, no Next/Back, no dots, no hash swapping. */
+        root.classList.add("story", "story-flow", "plain-page");
         body.classList.add("story");
 
         STORY.forEach(function (cfg, i) {
@@ -21374,10 +21390,6 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           el.classList.add("story-scene");
           el.dataset.tx = cfg.tx;
           el.dataset.scene = String(i);
-          el.setAttribute("tabindex", "-1");
-          el.setAttribute("role", "group");
-          el.setAttribute("aria-roledescription", "scene");
-          el.setAttribute("aria-label", "Scene " + (i + 1) + " of " + STORY.length + ": " + cfg.label);
           const aura = document.createElement("div");
           aura.className = "story-aura";
           aura.setAttribute("aria-hidden", "true");
@@ -21386,61 +21398,14 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           const mark = document.createElement("span");
           mark.className = "story-mark";
           mark.setAttribute("aria-hidden", "true");
-          mark.textContent = /^[0-9]+$/.test(cfg.no) ? cfg.no : "♥";
+          mark.textContent = /^[0-9]+$/.test(cfg.no) ? cfg.no : "\u2665";
           el.appendChild(mark);
           $$(".section-title", el).forEach(storySplitTitle);
           const cards = el.querySelectorAll(".scrap-card, .scrap-ps, .reason-card, .gift-card, .pop-balloon, .wish-note");
           cards.forEach(function (card, k) { card.style.setProperty("--si", String(k)); });
-          el.addEventListener("scroll", function () {
-            if (storyIndex === i) updateStoryScrollHint();
-          }, { passive: true });
           storyScenes.push(el);
         });
         if (!storyScenes.length) return;
-
-        /* ---- HUD markup ---- */
-        const hudHTML =
-          '<div class="story-progress" aria-hidden="true"><span id="storyProgressBar"></span></div>' +
-          '<div class="story-topbar">' +
-          '<button class="story-chip" id="storyChip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="storySheet" title="See all chapters">' +
-          '<span class="story-chip__no" id="storyChipNo">✦</span>' +
-          '<span class="story-chip__name" id="storyChipName">The Welcome</span>' +
-          '<span class="story-chip__count" id="storyChipCount">1 / ' + STORY.length + '</span>' +
-          '<svg class="story-chip__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-          '</button>' +
-          '<button class="story-auto" id="storyAuto" type="button" aria-pressed="false" aria-label="Play all chapters automatically" title="Play all chapters (cinematic)">' +
-          '<svg class="story-auto__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="story-auto__bar" cx="18" cy="18" r="15.5"/></svg>' +
-          '<svg class="story-auto__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>' +
-          '<svg class="story-auto__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3.4v14H7.5zM13.1 5h3.4v14h-3.4z"/></svg>' +
-          '</button>' +
-          '</div>' +
-          '<button class="story-more" id="storyMore" type="button" aria-label="Scroll for more in this scene">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '</button>' +
-          '<div class="story-tip is-hidden" id="storyTip" aria-hidden="true"><span aria-hidden="true">&#8595;</span> Scroll or tap Next to move</div>' +
-          '<nav class="story-nav" aria-label="Birthday story navigation">' +
-          '<button class="story-btn story-btn--prev" id="storyPrev" type="button" aria-label="Previous scene" title="Previous (←)">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '<span class="story-btn__label">Back</span>' +
-          '</button>' +
-          '<div class="story-dots" id="storyDots" role="tablist" aria-label="Scenes"></div>' +
-          '<button class="story-btn story-btn--next" id="storyNext" type="button" aria-label="Next chapter" title="Next (→)">' +
-          '<span class="story-btn__label">Next</span>' +
-          '<svg class="story-ico-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '</button>' +
-          '</nav>' +
-          '<div class="story-sheet" id="storySheet" role="dialog" aria-modal="true" aria-labelledby="storySheetTitle" hidden>' +
-          '<div class="story-sheet__backdrop" data-story-close></div>' +
-          '<div class="story-sheet__card" role="document">' +
-          '<header class="story-sheet__head">' +
-          '<p class="story-sheet__eyebrow">the chapters of your day</p>' +
-          '<h2 class="story-sheet__title" id="storySheetTitle">Jump to a Scene</h2>' +
-          '<button class="story-sheet__close" id="storySheetClose" type="button" aria-label="Close chapters">×</button>' +
-          '</header>' +
-          '<ol class="story-sheet__list" id="storySheetList"></ol>' +
-          '</div>' +
-          '</div>';
-        body.insertAdjacentHTML("beforeend", '<div class="story-hud" id="storyHud" aria-label="Story controls">' + hudHTML + '</div>');
 
         /* ---- ambient drifting petals, hearts and sparkles ---- */
         if (!REDUCED) {
@@ -21469,324 +21434,19 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
           body.appendChild(ambient);
         }
 
-        /* ---- HUD refs ---- */
-        storyUI.hud = $("#storyHud");
-        storyUI.progress = $("#storyProgressBar");
-        storyUI.chip = $("#storyChip");
-        storyUI.chipNo = $("#storyChipNo");
-        storyUI.chipName = $("#storyChipName");
-        storyUI.chipCount = $("#storyChipCount");
-        storyUI.more = $("#storyMore");
-        storyUI.tip = $("#storyTip");
-        storyUI.prev = $("#storyPrev");
-        storyUI.dots = $("#storyDots");
-        storyUI.next = $("#storyNext");
-        storyUI.sheet = $("#storySheet");
-        storyUI.sheetClose = $("#storySheetClose");
-        storyUI.sheetList = $("#storySheetList");
-        storyUI.auto = $("#storyAuto");
+        /* gift surprises still open as a card over the page */
         storyInitGiftModal();
-        storyInitContinue();
 
-        /* ---- dots ---- */
-        STORY.forEach(function (cfg, i) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "story-dot";
-          b.dataset.go = String(i);
-          b.setAttribute("role", "tab");
-          b.setAttribute("aria-label", (i + 1) + " of " + STORY.length + ": " + cfg.label);
-          b.setAttribute("aria-selected", "false");
-          b.tabIndex = -1;
-          b.innerHTML = '<span class="story-dot__core"></span>';
-          storyUI.dots.appendChild(b);
-        });
-
-        /* ---- chapter sheet list ---- */
-        STORY.forEach(function (cfg, i) {
-          const li = document.createElement("li");
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "story-jump";
-          b.dataset.go = String(i);
-          b.innerHTML =
-            '<span class="story-jump__no">' + cfg.no + '</span>' +
-            '<span class="story-jump__txt"><strong>' + cfg.label + '</strong><small>' + cfg.title + '</small></span>' +
-            '<svg class="story-jump__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-          li.appendChild(b);
-          storyUI.sheetList.appendChild(li);
-        });
-
-        /* ---- controls ---- */
-        storyUI.prev.addEventListener("click", function () { requestScene(storyDesired - 1, true, true); });
-        if (storyUI.next) {
-          storyUI.next.addEventListener("click", function () { requestScene(storyDesired + 1, true, true); });
-        }
-        storyUI.dots.addEventListener("click", function (e) {
-          const b = e.target.closest ? e.target.closest(".story-dot") : null;
-          if (!b) return;
-          requestScene(Number(b.dataset.go), true, true);
-        });
-        storyUI.chip.addEventListener("click", function () {
-          if (storySheetOpen) closeStorySheet(); else openStorySheet();
-        });
-        if (storyUI.auto) {
-          storyUI.auto.addEventListener("click", function () { storySetAuto(!storyAutoOn); });
-        }
-        storyUI.sheetClose.addEventListener("click", closeStorySheet);
-        storyUI.sheet.addEventListener("click", function (e) {
-          if (e.target.closest && e.target.closest("[data-story-close]")) { closeStorySheet(); return; }
-          const j = e.target.closest ? e.target.closest(".story-jump") : null;
-          if (j) {
-            closeStorySheet();
-            requestScene(Number(j.dataset.go), true, true);
-          }
-        });
-        storyUI.more.addEventListener("click", function () {
-          const sc = storyScenes[storyIndex];
-          if (!sc) return;
-          try { sc.scrollBy({ top: Math.round(sc.clientHeight * .72), behavior: REDUCED ? "auto" : "smooth" }); }
-          catch (err) { sc.scrollTop += Math.round(sc.clientHeight * .72); }
-        });
-
-        /* ---- in-page links (skip link, hero scroll cue) move to scenes ---- */
-        document.addEventListener("click", function (e) {
-          const a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-          if (!a) return;
-          const idx = storyIndexById(a.getAttribute("href"));
-          if (idx < 0) return;
-          e.preventDefault();
-          if (!body.classList.contains("is-revealed")) return;
-          closeStorySheet();
-          requestScene(idx, true, true);
-        });
-
-        /* ---- keyboard ---- */
+        /* Escape closes the gift card or the wish card */
         document.addEventListener("keydown", function (e) {
-          if (!storyReady || !body.classList.contains("is-revealed")) return;
-          if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-          const key = e.key;
-          if (wishCardOpen) {
-            const wm = $("#wishCardModal");
-            if (key === "Escape") { e.preventDefault(); closeWishCard(true); return; }
-            if (key === "Tab") {
-              e.preventDefault();
-              if (wm) {
-                const btns = Array.prototype.filter.call($$("button", wm), function (b) { return !b.hidden; });
-                if (btns.length) {
-                  const at = btns.indexOf(document.activeElement);
-                  const nxt = btns[(at + (e.shiftKey ? -1 : 1) + btns.length) % btns.length];
-                  try { nxt.focus({ preventScroll: true }); } catch (err) { nxt.focus(); }
-                }
-              }
-              return;
-            }
-            if (key === "ArrowRight" || key === "ArrowLeft" || key === "Home" || key === "End" || key === " ") {
-              e.preventDefault();
-            }
-            return;
-          }
-          if (storySheetOpen) {
-            if (key === "Escape") { e.preventDefault(); closeStorySheet(); return; }
-            if (key === "Tab") {
-              const focusables = $$("button, [href], [tabindex]:not([tabindex='-1'])", storyUI.sheet);
-              if (focusables.length) {
-                const first = focusables[0];
-                const last = focusables[focusables.length - 1];
-                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-              }
-            }
-            return;
-          }
-          if (storyUI.giftModal && !storyUI.giftModal.hidden) {
-            if (key === "Escape") { e.preventDefault(); storyCloseGiftReveal(true); return; }
-            if (key === "Tab") {
-              e.preventDefault();
-              const closeBtn = $("#giftModalClose");
-              if (closeBtn) closeBtn.focus();
-              return;
-            }
-            storyCloseGiftReveal(false);
-          }
-          const tag = (e.target && e.target.tagName ? e.target.tagName : "").toLowerCase();
-          if (tag === "input" || tag === "textarea" || tag === "select") return;
-          if (key === "ArrowRight") {
-            e.preventDefault();
-            requestScene(storyDesired + 1, true, true);
-          } else if (key === "ArrowLeft") {
-            e.preventDefault();
-            requestScene(storyDesired - 1, true, true);
-          } else if (key === "Home") {
-            e.preventDefault();
-            requestScene(0, true, true);
-          } else if (key === "End") {
-            e.preventDefault();
-            requestScene(STORY.length - 1, true, true);
-          }
+          if (e.key !== "Escape") return;
+          if (wishCardOpen) { e.preventDefault(); closeWishCard(true); return; }
+          if (storyUI.giftModal && !storyUI.giftModal.hidden) { e.preventDefault(); storyCloseGiftReveal(true); }
         });
 
-        /* ---- swipe left / right on touch screens ---- */
-        let sw = null;
-        const clearPeek = function () {
-          storyScenes.forEach(function (el) {
-            if (el.classList.contains("is-peek")) {
-              el.classList.remove("is-peek");
-              el.style.transition = "none";
-              el.style.transform = "";
-              el.style.opacity = "";
-              void el.offsetWidth;
-              el.style.transition = "";
-            }
-          });
-        };
-        const peekScene = function (dir) {
-          const nxt = storyScenes[storyIndex + dir];
-          if (!nxt || storyAnimating || REDUCED) return null;
-          nxt.classList.remove("is-leaving", "is-entering", "is-content-in");
-          nxt.classList.add("is-peek");
-          return nxt;
-        };
-        main.addEventListener("touchstart", function (e) {
-          if (root.classList.contains("story-flow")) { sw = null; return; }
-          if (!storyReady || !body.classList.contains("is-revealed")) { sw = null; return; }
-          if (storySheetOpen || e.touches.length !== 1) { sw = null; return; }
-          const t = e.target;
-          if (t && t.closest && t.closest("canvas, input, textarea, select, [data-no-swipe]")) { sw = null; return; }
-          const p = e.touches[0];
-          sw = {
-            x: p.clientX,
-            y: p.clientY,
-            t: Date.now(),
-            locked: false,
-            peek: null,
-            peekDir: 0,
-            ignore: !!(t && t.closest && t.closest(".reason-card, .gift-card, .pop-balloon, .scrap-card, .wish-note"))
-          };
-        }, { passive: true });
-        main.addEventListener("touchmove", function (e) {
-          if (!sw) return;
-          if (e.touches.length !== 1) { sw = null; return; }
-          const p = e.touches[0];
-          const dx = p.clientX - sw.x;
-          const dy = p.clientY - sw.y;
-          if (!sw.locked) {
-            if (Math.abs(dx) < 14 && Math.abs(dy) < 14) return;
-            if (Math.abs(dx) > Math.abs(dy) * 1.25) sw.locked = true;
-            else { sw = null; return; }
-          }
-          if (e.cancelable) e.preventDefault();
-          const cur = storyScenes[storyIndex];
-          if (!cur || storyAnimating || REDUCED) return;
-          const w = window.innerWidth || 360;
-          const dir = dx < 0 ? 1 : -1;
-          const clamped = Math.max(-w * .62, Math.min(w * .62, dx));
-          const prog = Math.min(1, Math.abs(clamped) / (w * .5));
-          cur.style.transition = "none";
-          cur.style.transform = "translate3d(" + (clamped * .88).toFixed(1) + "px, 0, 0) rotate(" + (clamped / w * 3.2).toFixed(2) + "deg) scale(" + (1 - prog * .045).toFixed(3) + ")";
-          cur.style.opacity = String(1 - prog * .35);
-          if (!sw.ignore) {
-            if (!sw.peek || sw.peekDir !== dir) {
-              clearPeek();
-              sw.peek = peekScene(dir);
-              sw.peekDir = dir;
-            }
-            if (sw.peek) {
-              sw.peek.style.transition = "none";
-              sw.peek.style.transform = "translate3d(" + (dir * w + clamped * .9).toFixed(1) + "px, 0, 0) scale(" + (.94 + prog * .06).toFixed(3) + ")";
-              sw.peek.style.opacity = String(.3 + prog * .7);
-            }
-          }
-        }, { passive: false });
-        const snapScene = function () {
-          const cur = storyScenes[storyIndex];
-          if (cur) {
-            cur.style.transition = "transform .32s cubic-bezier(.22,.8,.25,1), opacity .32s ease";
-            cur.style.transform = "";
-            cur.style.opacity = "";
-            setTimeout(function () {
-              if (cur.classList.contains("is-active")) cur.style.transition = "";
-            }, 340);
-          }
-          clearPeek();
-        };
-        const endSwipe = function (e) {
-          if (!sw) return;
-          const s = sw;
-          sw = null;
-          if (!s.locked) return;
-          const p = e.changedTouches && e.changedTouches[0];
-          const dx = p ? p.clientX - s.x : 0;
-          const dy = p ? p.clientY - s.y : 0;
-          const dt = Date.now() - s.t;
-          snapScene();
-          if (s.ignore) return;
-          const threshold = Math.min(80, Math.max(46, window.innerWidth * 0.14));
-          const flick = dt < 320 && Math.abs(dx) > 34;
-          if ((Math.abs(dx) > threshold || flick) && Math.abs(dx) > Math.abs(dy) * 1.15) {
-            if (dx < 0) requestScene(storyDesired + 1, true, false);
-            else requestScene(storyDesired - 1, true, false);
-          }
-        };
-        main.addEventListener("touchend", endSwipe, { passive: true });
-        main.addEventListener("touchcancel", function () { if (sw) { sw = null; snapScene(); } }, { passive: true });
-
-        /* ---- desktop pointer parallax on background decor ---- */
-        let pxRaf = 0;
-        let pxLast = null;
-        main.addEventListener("pointermove", function (e) {
-          if (e.pointerType !== "mouse" || REDUCED) return;
-          pxLast = e;
-          if (pxRaf) return;
-          pxRaf = requestAnimationFrame(function () {
-            pxRaf = 0;
-            if (!pxLast) return;
-            const w = window.innerWidth || 1;
-            const h = window.innerHeight || 1;
-            const cur = storyScenes[storyIndex];
-            if (cur) {
-              cur.style.setProperty("--px", ((pxLast.clientX / w - .5) * 2).toFixed(3));
-              cur.style.setProperty("--py", ((pxLast.clientY / h - .5) * 2).toFixed(3));
-            }
-          });
-        }, { passive: true });
-
-        /* ---- little hearts when tapping empty space in a scene ---- */
-        main.addEventListener("click", function (e) {
-          if (!storyReady || REDUCED || storySheetOpen) return;
-          const t = e.target;
-          if (t && t.closest && t.closest("button, a, canvas, input, textarea, select, [role='button'], .scrap-paper, .reason-card, .gift-card, .gift-modal__card, .gift-modal__backdrop, .pop-balloon, .wish-note, .letter-paper")) return;
-          fx.burst(e.clientX, e.clientY, {
-            count: 5, angle: -90, spread: 120, powerMin: 60, powerMax: 170,
-            gravity: 140, drag: 2.4, shapes: ["heart", "circle"], ttlMin: .7, ttlMax: 1.3, jitter: 6, hearts: true
-          });
-        });
-
-        /* ---- browser back / forward ---- */
-        window.addEventListener("popstate", function () {
-          if (!storyReady || !body.classList.contains("is-revealed")) return;
-          const idx = storyIndexById(location.hash);
-          if (idx >= 0) requestScene(idx, false, false);
-        });
-
-        window.addEventListener("resize", function () {
-          if (storyIndex !== undefined) updateStoryScrollHint();
-        }, { passive: true });
-
-        document.addEventListener("visibilitychange", function () {
-          if (!storyAutoOn) return;
-          if (document.hidden) { clearTimeout(storyAutoTimer); storyAutoTimer = 0; }
-          else storyRunAuto();
-        });
-
-        window.addEventListener("scroll", onStoryWindowScroll, { passive: true });
-
-        /* ---- first scene ---- */
-        const hashIdx = storyIndexById(location.hash);
-        const startIdx = hashIdx >= 0 ? hashIdx : 0;
         storyReady = true;
-        showSceneImmediate(startIdx);
-        try { history.replaceState({ scene: startIdx }, "", "#" + STORY[startIdx].id); } catch (err) { }
+        storyIndex = 0;
+        storyDesired = 0;
       }
 
       function prepareScene(scene) {
@@ -22190,16 +21850,8 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
       /* called by openSurprise() when the gate starts to lift */
       function storyOnReveal() {
         if (!storyReady) return;
-        const sc = storyScenes[storyIndex];
-        if (!sc) return;
-        prepareScene(sc);
-        replayContent(sc);
-        scheduleSceneExtras(storyIndex);
-        storyLastUi = -1;
-        updateStoryUI();
-        updateStoryScrollHint();
-        storySceneFx(storyIndex, 0);
-        showStoryTip();
+        prepareScene(storyScenes[0]);
+        storyCloseGiftReveal(false);
       }
 
       /* ---------------------------------------------------------------
